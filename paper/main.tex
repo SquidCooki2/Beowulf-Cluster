@@ -127,7 +127,7 @@ Our cluster architecture connects $p$ commodity machines over a local Gigabit Et
 To evaluate both baseline scaling and ad-hoc extensibility, we structure the topology around two configurations:
 \begin{itemize}
     \item \textbf{3-Node Homogeneous Control:} Three identical HP ProDesk 400 G5 desktops (\texttt{prodesk1}--\texttt{prodesk3}) forming a balanced 3-stage pipeline.
-    \item \textbf{4-Node Heterogeneous (``Ramshackle'') Extension:} The three HP ProDesk desktops augmented with an arbitrary fourth machine (a generic consumer laptop) connected to the same switch, testing whether the framework seamlessly absorbs mismatched compute without manual retuning.
+    \item \textbf{4-Node Heterogeneous (``Ramshackle'') Extension:} The three HP ProDesk desktops augmented with an arbitrary fourth machine---a repurposed Lenovo ThinkPad laptop (Intel Core i5-8265U @ 1.60\,GHz, 16\,GB RAM, Intel I219-V Gigabit Ethernet)---connected to the same switch, testing whether the framework seamlessly absorbs mismatched compute without manual retuning.
 \end{itemize}
 
 \placeholderfigwide{fig1_topology}{Cluster topology and 1F1B pipeline execution timeline. (Left) Physical \texttt{10.0.0.0/24} Gigabit Ethernet topology showing the 3-node ProDesk control group, the ad-hoc 4th laptop, NFS \texttt{/shared} mount, and Ansible control plane. (Right) 3-phase 1F1B schedule (Warmup $\rightarrow$ Steady State $\rightarrow$ Cooldown) across $p$ stages and $M=8$ micro-batches.}{Include TikZ or exported SVG/PDF diagram illustrating ZeroMQ \texttt{PUSH}/\texttt{PULL} ports (\texttt{5550+i} forward, \texttt{5560+i} backward) and the 1F1B bubble/memory bound.}
@@ -196,7 +196,7 @@ We adapt \textit{SmolVLM-256M-Instruct}~\cite{smolvlm2025} for 5-way multiple-ch
 We compare four hardware configurations under an identical training recipe (effective batch size 32, Adam/AdamW learning rate $10^{-4}$, identical random seeds and data splits):
 \begin{enumerate}
     \item \textbf{3-Node Homogeneous Control:} 3$\times$ HP ProDesk 400 G5 running \texttt{run\_stage.py} over Gigabit Ethernet.
-    \item \textbf{4-Node Heterogeneous (``Ramshackle''):} 3$\times$ HP ProDesk 400 G5 + 1$\times$ generic laptop, evaluated with both static partitioning and FLOPS-weighted \texttt{HeteroPartitioner}.
+    \item \textbf{4-Node Heterogeneous (``Ramshackle''):} 3$\times$ HP ProDesk 400 G5 + 1$\times$ Lenovo ThinkPad laptop (i5-8265U, 16\,GB RAM), evaluated with both static partitioning and FLOPS-weighted \texttt{HeteroPartitioner}.
     \item \textbf{HPC Single-Node CPU:} One CPU node on the UNC Charlotte HPC cluster (\texttt{hpc/benchmark\_cpu.slurm}), matching thread/core parity.
     \item \textbf{HPC Single-Node GPU:} One GPU node on the UNC Charlotte HPC cluster (\texttt{hpc/benchmark\_gpu.slurm}) representing the datacenter baseline.
 \end{enumerate}
@@ -221,9 +221,9 @@ Table~\ref{tab:hardware} summarizes the specifications, idle/load power draw, an
 \textbf{Platform / Node} & \textbf{CPU / GPU} & \textbf{Cores} & \textbf{RAM} & \textbf{Power (W)} & \textbf{Est. Cost} \\
 \midrule
 HP ProDesk 400 G5 ($\times 3$) & Intel Core i5-9500T @ 2.20\,GHz & 6/node & 8--16\,GB & \gap{HW-4} & \gap{HW-5} \\
-Generic Laptop (Node 4) & \gap{HW-6: CPU model} & \gap{HW-7} & \gap{HW-8} & \gap{HW-9} & \gap{HW-10} \\
-UNC-C HPC CPU Node & \gap{HW-11: CPU model} & \gap{HW-12} & \gap{HW-13} & \gap{HW-14} & \gap{HW-15} \\
-UNC-C HPC GPU Node & \gap{HW-16: GPU model} & \gap{HW-17} & \gap{HW-18} & \gap{HW-19} & \gap{HW-20} \\
+Lenovo ThinkPad (Node 4) & Intel Core i5-8265U @ 1.60\,GHz & \gap{HW-7} & 16\,GB & \gap{HW-9} & \gap{HW-10} \\
+UNC-C HPC CPU Node & Intel Xeon Gold 6154 @ 3.00\,GHz & 36 (8 thr) & \gap{HW-13} & \gap{HW-14} & \gap{HW-15} \\
+UNC-C HPC GPU Node & NVIDIA GTX 1080 Ti (Xeon Silver 4112) & 8 thr & \gap{HW-18} & \gap{HW-19} & \gap{HW-20} \\
 \bottomrule
 \end{tabular}%
 }
@@ -251,7 +251,7 @@ UNC-C HPC GPU Node & \gap{HW-16: GPU model} & \gap{HW-17} & \gap{HW-18} & \gap{H
 \subsection{Training Throughput, Convergence, and Memory}
 Table~\ref{tab:train} compares median seconds per epoch, training throughput (\texttt{images/s}), time to target validation accuracy ($95\%$ for \texttt{malaria\_mobilenet}, $60\%$ for \texttt{scienceqa\_smolvlm}), best validation/test accuracy, and per-node peak resident memory (\texttt{peak\_rss\_mb}).
 
-On the 3-node HP ProDesk 400 G5 control cluster, \texttt{malaria\_mobilenet} (static \texttt{[7, 6, 6]} split) sustains a median throughput of \textbf{113.2\,img/s} (\textbf{208.0\,s/epoch}, comprising 194.5\,s training and 13.4\,s validation) across the 22,046-image training split. The pipeline exceeds the $95\%$ validation target on its very first epoch (\textbf{211\,s} wall-clock, $96.48\%$ validation accuracy), reaches a peak validation accuracy of \textbf{97.24\%} at Epoch~6, and achieves \textbf{96.08\%} held-out test accuracy ($n = 2{,}756$). Worker nodes (Stages 1 and 2) peak at just \textbf{389.7\,MB} and \textbf{397.2\,MB} RSS respectively, while Stage~0 peaks at \textbf{1,950.3\,MB} due to caching the full 1.3\,GB \texttt{malaria\_128.npz} image array in RAM.
+On the 3-node HP ProDesk 400 G5 control cluster, \texttt{malaria\_mobilenet} (static \texttt{[7, 6, 6]} split) sustains a median throughput of \textbf{113.2\,img/s} (\textbf{208.0\,s/epoch}, comprising 194.5\,s training and 13.4\,s validation) across the 22,046-image training split. The pipeline exceeds the $95\%$ validation target on its very first epoch (\textbf{211\,s} wall-clock, $96.48\%$ validation accuracy), reaches a peak validation accuracy of \textbf{97.24\%} at Epoch~6, and achieves \textbf{96.08\%} held-out test accuracy ($n = 2{,}756$). Worker nodes (Stages 1 and 2) peak at just \textbf{389.7\,MB} and \textbf{397.2\,MB} RSS respectively, while Stage~0 peaks at \textbf{1,950.3\,MB} due to caching the full 1.3\,GB \texttt{malaria\_128.npz} image array in RAM. Compared against the UNC Charlotte HPC baselines on the exact same split, the 3-node repurposed cluster achieves \textbf{68.1\%} of an 8-thread Intel Xeon Gold 6154 CPU node's training throughput (\textbf{166.1\,img/s}, \textbf{139.4\,s/epoch}, \textbf{96.88\%} test accuracy) while reducing Stage~0 peak host memory by \textbf{36.0\%} (1,950.3 vs.\ 3,045.7\,MB) and worker memory by \textbf{87.0\%}. As expected, the dedicated NVIDIA GTX 1080 Ti GPU node leads in raw training throughput (\textbf{873.6\,img/s}, \textbf{26.7\,s/epoch}, $7.7\times$ faster than the 3-node cluster), though both platforms converge to statistically comparable accuracy ($96.08\%$ vs.\ $94.99\%$ test accuracy).
 
 For the 256M-parameter multimodal \texttt{scienceqa\_smolvlm} workload (static \texttt{[10, 10, 10]} decoder split across 8,265 training samples), the 3-node cluster sustains \textbf{7.65\,img/s} (\textbf{1,142.2\,s/epoch}, 1,079.7\,s training and 62.5\,s validation). Validation accuracy improves monotonically from $35.24\%$ (Epoch~1) to \textbf{60.31\%} (Epoch~10, crossing the $60\%$ target at \textbf{11,738\,s}), yielding \textbf{58.03\%} held-out test accuracy ($n = 1{,}034$) on 5-way ScienceQA classification. Critically, even with full \texttt{float32} weights and Adam optimizer states, per-node peak memory stays comfortably below an 8\,GB budget: \textbf{3,288.6\,MB} on Stage~0 (SigLIP vision encoder + 10 decoder layers + packed dataset), \textbf{1,991.5\,MB} on Stage~1, and \textbf{1,843.4\,MB} on Stage~2.
 
@@ -266,8 +266,8 @@ For the 256M-parameter multimodal \texttt{scienceqa\_smolvlm} workload (static \
 \multirow{4}{*}{\texttt{malaria\_mobilenet}}
  & 3-Node ProDesk Control & 208.0 & 113.2 & 211 & 97.24\% & 96.08\% & 1950 \\
  & 4-Node Hetero (FLOPS) & \gap{TR-7} & \gap{TR-8} & \gap{TR-9} & \gap{TR-10} & \gap{TR-11} & \gap{TR-12} \\
- & HPC Single-Node CPU & \gap{TR-13} & \gap{TR-14} & \gap{TR-15} & \gap{TR-16} & \gap{TR-17} & \gap{TR-18} \\
- & HPC Single-Node GPU & \gap{TR-19} & \gap{TR-20} & \gap{TR-21} & \gap{TR-22} & \gap{TR-23} & \gap{TR-24} \\
+ & HPC Single-Node CPU & 139.4 & 166.1 & 138 & 97.42\% & 96.88\% & 3046 \\
+ & HPC Single-Node GPU & 26.7 & 873.6 & 26 & 97.28\% & 94.99\% & 2962 \\
 \midrule
 \multirow{4}{*}{\texttt{scienceqa\_smolvlm}}
  & 3-Node ProDesk Control & 1142.2 & 7.65 & 11738 & 60.31\% & 58.03\% & 3289 \\
@@ -283,7 +283,7 @@ For the 256M-parameter multimodal \texttt{scienceqa\_smolvlm} workload (static \
 \subsection{Pipelined Inference Latency and Throughput}
 Table~\ref{tab:infer} reports single-batch ($b=1$) round-trip latency percentiles (\texttt{p50}, \texttt{p95}) under \texttt{ack\_each=True} and streaming throughput (\texttt{images/s}) at batch sizes $b \in \{1, 8, 32\}$ under \texttt{ack\_each=False}.
 
-For \texttt{malaria\_mobilenet} on the 3-node ProDesk cluster, end-to-end single-image inference completes in \textbf{9.82\,ms} median latency (\textbf{10.96\,ms} p95, 12.56\,ms p99 across $n=200$ samples), well within interactive clinical-screening budgets. In streaming mode across the 2,756-image test set ($96.08\%$ accuracy), pipelined execution achieves \textbf{265.4\,img/s} at $b=1$ and \textbf{255.2\,img/s} at $b=8$, tapering to \textbf{205.7\,img/s} at $b=32$ as larger activation tensors increase per-stage CPU cache pressure and pipeline fill/drain latency.
+For \texttt{malaria\_mobilenet} on the 3-node ProDesk cluster, end-to-end single-image inference completes in \textbf{9.82\,ms} median latency (\textbf{10.96\,ms} p95, 12.56\,ms p99 across $n=200$ samples), matching the HPC Xeon CPU (\textbf{9.88\,ms} p50) and coming within $1.16\times$ of the GTX 1080 Ti (\textbf{8.48\,ms} p50). In streaming mode across the 2,756-image test set ($96.08\%$ accuracy), pipelined execution achieves \textbf{265.4\,img/s} at $b=1$---outperforming both the single-node HPC CPU (\textbf{98.2\,img/s}, \textbf{2.7$\times$ faster}) and the HPC GTX 1080 Ti (\textbf{114.1\,img/s}, \textbf{2.3$\times$ faster}) because overlapping stages hides per-sample Python and kernel launch overhead. At larger batch sizes, single-node HPC platforms scale more steeply (\textbf{508.6\,img/s} on HPC CPU and \textbf{1,444.7\,img/s} on HPC GPU at $b=32$) while the 3-node cluster achieves \textbf{255.2\,img/s} at $b=8$ and \textbf{205.7\,img/s} at $b=32$ as larger activation tensors increase per-stage CPU cache pressure.
 
 For \texttt{scienceqa\_smolvlm}, end-to-end multimodal single-query latency completes in \textbf{282.73\,ms} median (\textbf{340.93\,ms} p95, 362.78\,ms p99 across $n=200$ samples), demonstrating interactive sub-second VLM serving entirely on repurposed office CPUs with under \textbf{1.89\,GB} RSS per node. Streaming throughput peaks at \textbf{17.59\,img/s} at $b=8$ (vs.\ \textbf{12.75\,img/s} at $b=1$ and \textbf{15.88\,img/s} at $b=32$ across all 1,034 test samples at $58.03\%$ accuracy), reflecting better matrix-multiplication utilization at $b=8$ before cache pressure appears at $b=32$.
 
@@ -299,8 +299,8 @@ For \texttt{scienceqa\_smolvlm}, end-to-end multimodal single-query latency comp
 \multirow{4}{*}{\texttt{malaria}}
  & 3-Node Control & 9.82 & 10.96 & 265.4 & 255.2 & 205.7 \\
  & 4-Node Hetero & \gap{INF-6} & \gap{INF-7} & \gap{INF-8} & \gap{INF-9} & \gap{INF-10} \\
- & HPC CPU & \gap{INF-11} & \gap{INF-12} & \gap{INF-13} & \gap{INF-14} & \gap{INF-15} \\
- & HPC GPU & \gap{INF-16} & \gap{INF-17} & \gap{INF-18} & \gap{INF-19} & \gap{INF-20} \\
+ & HPC CPU & 9.88 & 9.93 & 98.2 & 344.0 & 508.6 \\
+ & HPC GPU & 8.48 & 8.52 & 114.1 & 843.5 & 1444.7 \\
 \midrule
 \multirow{4}{*}{\texttt{smolvlm}}
  & 3-Node Control & 282.73 & 340.93 & 12.75 & 17.59 & 15.88 \\
