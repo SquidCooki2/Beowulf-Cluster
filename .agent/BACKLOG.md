@@ -11,12 +11,12 @@ Tracks remaining engineering tasks, benchmark runs, and paper deliverables. Upda
   - Run `MODEL=scienceqa_smolvlm sbatch hpc/benchmark_gpu.slurm`
   - Sync `results/hpc-cpu-scienceqa_smolvlm-*` and `results/hpc-cuda-scienceqa_smolvlm-*`
 - [ ] **4-Node Heterogeneous ("Ramshackle") Cluster Runs** (`3x HP ProDesk 400 G5` + `1x Lenovo ThinkPad i5-8265U`)
-  - [ ] `malaria_mobilenet` train + infer with `--partition flops`
-  - [ ] `malaria_mobilenet` train (or epoch) with `--partition static` (ablation for Table II / Table V)
-  - [ ] `scienceqa_smolvlm` train + infer with `--partition flops`
-  - [ ] `scienceqa_smolvlm` train (or epoch) with `--partition static` (ablation for Table II / Table V)
+  - [x] `malaria_mobilenet` train + infer with `--partition flops`
+  - [x] `malaria_mobilenet` train (2-ep ablation) with `--partition static`
+  - [ ] `scienceqa_smolvlm` train (10-ep) + infer with `--partition flops`
+  - [x] `scienceqa_smolvlm` train (2-ep preliminary) with `--partition static`
 - [ ] **Physical Hardware, Power & E-Waste Measurements**
-  - [ ] Record `lscpu` core/thread count for the Lenovo ThinkPad (`HW-7`)
+  - [x] Record `lscpu` core/thread count for the Lenovo ThinkPad (`HW-7`: 8 threads)
   - [ ] Record HPC node RAM sizes (`HW-13`, `HW-18`) from Slurm job logs
   - [ ] Measure wall power (Watts) under load for ProDesks, ThinkPad, and HPC nodes (`ENG-1`..`ENG-4`)
   - [ ] Weigh repurposed chassis for e-waste diverted (`EW-1`..`EW-3`) and record estimated refurb cost (`HW-5`, `HW-10`)
