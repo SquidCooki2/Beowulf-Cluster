@@ -1,0 +1,65 @@
+{
+  "kind": "train",
+  "platform": "engine",
+  "run_id": "engine-malaria-4node-static",
+  "stage": 1,
+  "num_stages": 4,
+  "model": "malaria_mobilenet",
+  "system": {
+    "hostname": "prodesk1",
+    "os": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Core(TM) i5-9500T CPU @ 2.20GHz",
+    "cpu_count": 6,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "device": "cpu",
+    "commit": "b87501b",
+    "slurm_job_id": null
+  },
+  "config": {
+    "micro_batch_size": 4,
+    "num_microbatches": 8,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "limit": null,
+    "seed": 0,
+    "pretrained": true,
+    "epochs": 2,
+    "partition": "static",
+    "layer_counts": null,
+    "node_gflops": null,
+    "devices": [
+      "HP_ProDesk_400_G5",
+      "HP_ProDesk_400_G5",
+      "HP_ProDesk_400_G5",
+      "Lenovo_ThinkPad_i5_8265U"
+    ]
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_s": 169.43985761799968,
+      "val_s": 11.890101899000001,
+      "images_per_s": 129.93400909032178,
+      "comm": {
+        "recv_wait_s": 106.14032779398985,
+        "send_s": 2.0724134700103605,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 2,
+      "train_s": 167.06770434999999,
+      "val_s": 11.831799802000205,
+      "images_per_s": 131.7789101469748,
+      "comm": {
+        "recv_wait_s": 104.97177599601036,
+        "send_s": 2.126615755983039,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    }
+  ],
+  "peak_rss_mb": 398.046875
+}

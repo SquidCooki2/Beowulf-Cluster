@@ -51,6 +51,9 @@ def _base_record(stage_id, num_stages, kind, args, config):
                    "batch_size": config["micro_batch_size"] * config["num_microbatches"],
                    "lr": config["learning_rate"], "limit": args.limit, "seed": args.seed,
                    "pretrained": not args.no_pretrained, "epochs": args.epochs,
+                   "partition": getattr(args, "partition", "auto"),
+                   "layer_counts": getattr(args, "layer_counts", None),
+                   "node_gflops": getattr(args, "node_gflops", None),
                    "devices": [s["device_type"] for s in config["stages"]]},
     }
 
@@ -112,6 +115,12 @@ def run_train(stage_id, num_stages, model, scheduler, transceiver, config, args)
     wdir = os.path.join(run_dir, "weights")
     os.makedirs(wdir, exist_ok=True)
     torch.save(model.state_dict(), os.path.join(wdir, f"stage{stage_id}.pt"))
+    if stage_id == 0:
+        save_json(os.path.join(wdir, "partition.json"), {
+            "partition": getattr(args, "partition", "auto"),
+            "layer_counts": getattr(args, "layer_counts", None),
+            "node_gflops": getattr(args, "node_gflops", None),
+        })
 
 
 def run_infer(stage_id, num_stages, model, transceiver, config, args):

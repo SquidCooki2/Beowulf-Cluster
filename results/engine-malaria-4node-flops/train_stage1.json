@@ -1,0 +1,171 @@
+{
+  "kind": "train",
+  "platform": "engine",
+  "run_id": "engine-malaria-4node-flops",
+  "stage": 1,
+  "num_stages": 4,
+  "model": "malaria_mobilenet",
+  "system": {
+    "hostname": "prodesk1",
+    "os": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Core(TM) i5-9500T CPU @ 2.20GHz",
+    "cpu_count": 6,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "device": "cpu",
+    "commit": "b87501b",
+    "slurm_job_id": null
+  },
+  "config": {
+    "micro_batch_size": 4,
+    "num_microbatches": 8,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "limit": null,
+    "seed": 0,
+    "pretrained": true,
+    "epochs": 10,
+    "partition": "flops",
+    "layer_counts": [
+      5,
+      5,
+      5,
+      4
+    ],
+    "node_gflops": {
+      "0": 333.42,
+      "1": 425.74,
+      "2": 427.32,
+      "3": 292.15
+    },
+    "devices": [
+      "HP_ProDesk_400_G5",
+      "HP_ProDesk_400_G5",
+      "HP_ProDesk_400_G5",
+      "Lenovo_ThinkPad_i5_8265U"
+    ]
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_s": 168.52312939400008,
+      "val_s": 11.693019509999885,
+      "images_per_s": 130.6408211096502,
+      "comm": {
+        "recv_wait_s": 107.03726685000834,
+        "send_s": 2.060327161994792,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 2,
+      "train_s": 167.4134434749999,
+      "val_s": 11.816445857999952,
+      "images_per_s": 131.5067627964279,
+      "comm": {
+        "recv_wait_s": 105.9996918870088,
+        "send_s": 2.1184700890041768,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 3,
+      "train_s": 166.0387690460002,
+      "val_s": 11.598082219999924,
+      "images_per_s": 132.5955385389576,
+      "comm": {
+        "recv_wait_s": 104.60253866801122,
+        "send_s": 2.1310932549936297,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 4,
+      "train_s": 165.88079295099988,
+      "val_s": 11.748833470000136,
+      "images_per_s": 132.72181551786642,
+      "comm": {
+        "recv_wait_s": 104.82377682501328,
+        "send_s": 2.1289623989646316,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 5,
+      "train_s": 166.8223559889998,
+      "val_s": 11.699125289000222,
+      "images_per_s": 131.9727195403698,
+      "comm": {
+        "recv_wait_s": 105.54986497299433,
+        "send_s": 2.120851447993573,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 6,
+      "train_s": 167.6901955630001,
+      "val_s": 11.559479039000053,
+      "images_per_s": 131.28972702359772,
+      "comm": {
+        "recv_wait_s": 104.67216848801627,
+        "send_s": 2.1284292590157747,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 7,
+      "train_s": 166.2342583059999,
+      "val_s": 11.702054693999798,
+      "images_per_s": 132.43960796259873,
+      "comm": {
+        "recv_wait_s": 104.95884786602483,
+        "send_s": 2.1271165969769754,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 8,
+      "train_s": 167.38458139399972,
+      "val_s": 11.733499793999727,
+      "images_per_s": 131.52943847424893,
+      "comm": {
+        "recv_wait_s": 106.16038780898452,
+        "send_s": 2.1266063390216914,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 9,
+      "train_s": 166.08125101299993,
+      "val_s": 11.739826145999814,
+      "images_per_s": 132.5616218911833,
+      "comm": {
+        "recv_wait_s": 105.13156657899117,
+        "send_s": 2.157695188989237,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 10,
+      "train_s": 167.30756291100033,
+      "val_s": 11.734941770000205,
+      "images_per_s": 131.58998682989284,
+      "comm": {
+        "recv_wait_s": 105.91260544999477,
+        "send_s": 2.1092560409756516,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    }
+  ],
+  "peak_rss_mb": 403.76953125
+}

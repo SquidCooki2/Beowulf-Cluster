@@ -65,6 +65,15 @@ def main():
 
     use_flops = (args.partition == "flops") or (args.partition == "auto" and not args.weights_dir)
     layer_counts = None
+    node_gflops = None
+    if args.weights_dir and args.partition == "auto":
+        part_path = os.path.join(args.weights_dir, "partition.json")
+        if os.path.exists(part_path):
+            with open(part_path, "r") as f:
+                part_meta = json.load(f)
+            layer_counts = part_meta.get("layer_counts")
+            if stage_id == 0:
+                logging.info(f"Loaded saved partition from {part_path}: layers={layer_counts}")
     if use_flops:
         local_gflops = HeteroPartitioner.benchmark_local_flops()
         node_gflops = gather_cluster_gflops(stage_id, num_stages, transceiver, local_gflops)
@@ -72,6 +81,8 @@ def main():
         layer_counts = [dist[i] for i in range(num_stages)]
         if stage_id == 0:
             logging.info(f"FLOPS-weighted partition: gflops={ {k: round(v, 2) for k, v in node_gflops.items()} } -> layers={layer_counts}")
+    args.layer_counts = layer_counts
+    args.node_gflops = {str(k): round(v, 2) for k, v in node_gflops.items()} if node_gflops else None
 
     # Sliced models
     all_stages = spec.create_stages(num_stages, pretrained=not args.no_pretrained, layer_counts=layer_counts)
