@@ -1,0 +1,74 @@
+{
+  "kind": "infer",
+  "platform": "engine",
+  "run_id": "engine-smolvlm-4node-flops",
+  "stage": 0,
+  "num_stages": 4,
+  "model": "scienceqa_smolvlm",
+  "system": {
+    "hostname": "prodesk2",
+    "os": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Core(TM) i5-9500T CPU @ 2.20GHz",
+    "cpu_count": 6,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "device": "cpu",
+    "commit": "b87501b",
+    "slurm_job_id": null
+  },
+  "config": {
+    "micro_batch_size": 4,
+    "num_microbatches": 8,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "limit": null,
+    "seed": 0,
+    "pretrained": true,
+    "epochs": 3,
+    "partition": "auto",
+    "layer_counts": [
+      7,
+      9,
+      8,
+      6
+    ],
+    "node_gflops": null,
+    "devices": [
+      "HP_ProDesk_400_G5",
+      "HP_ProDesk_400_G5",
+      "HP_ProDesk_400_G5",
+      "Lenovo_ThinkPad_i5_8265U"
+    ]
+  },
+  "latency_b1": {
+    "n": 200,
+    "mean_ms": 290.96963673502614,
+    "p50_ms": 280.03645300123026,
+    "p95_ms": 338.9687300978039,
+    "p99_ms": 340.7724863178737
+  },
+  "throughput": {
+    "1": {
+      "images_per_s": 14.341465044098138,
+      "elapsed_s": 72.0986312640016,
+      "n": 1034
+    },
+    "8": {
+      "images_per_s": 19.72242664559336,
+      "elapsed_s": 52.42762559499897,
+      "n": 1034
+    },
+    "32": {
+      "images_per_s": 17.769375737164538,
+      "elapsed_s": 58.1900014549974,
+      "n": 1034
+    }
+  },
+  "comm": {
+    "recv_wait_s": 34.421392506985285,
+    "send_s": 0.4637275329514523,
+    "bytes_sent": 500526458,
+    "bytes_recv": 864
+  },
+  "peak_rss_mb": 1880.20703125
+}
