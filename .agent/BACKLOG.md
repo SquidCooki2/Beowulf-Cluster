@@ -6,20 +6,20 @@ Tracks remaining engineering tasks, benchmark runs, and paper deliverables. Upda
 
 ## P0 — Remaining Benchmark & Cluster Runs (Paper Blockers)
 
-- [ ] **HPC Baselines for `scienceqa_smolvlm`**
+- [x] **HPC Baselines for `scienceqa_smolvlm`**
   - Run `MODEL=scienceqa_smolvlm sbatch hpc/benchmark_cpu.slurm`
   - Run `MODEL=scienceqa_smolvlm sbatch hpc/benchmark_gpu.slurm`
-  - Sync `results/hpc-cpu-scienceqa_smolvlm-*` and `results/hpc-cuda-scienceqa_smolvlm-*`
-- [ ] **4-Node Heterogeneous ("Ramshackle") Cluster Runs** (`3x HP ProDesk 400 G5` + `1x Lenovo ThinkPad i5-8265U`)
+  - Sync `results/smolvlm/hpc-cpu-scienceqa_smolvlm-26392` and `results/smolvlm/hpc-cuda-scienceqa_smolvlm-26393`
+- [x] **4-Node Heterogeneous ("Ramshackle") Cluster Runs** (`3x HP ProDesk 400 G5` + `1x Lenovo ThinkPad i5-8265U`)
   - [x] `malaria_mobilenet` train + infer with `--partition flops`
   - [x] `malaria_mobilenet` train (2-ep ablation) with `--partition static`
-  - [ ] `scienceqa_smolvlm` train (10-ep) + infer with `--partition flops`
+  - [x] `scienceqa_smolvlm` train (10-ep) + infer with `--partition flops`
   - [x] `scienceqa_smolvlm` train (2-ep preliminary) with `--partition static`
 - [ ] **Physical Hardware, Power & E-Waste Measurements**
   - [x] Record `lscpu` core/thread count for the Lenovo ThinkPad (`HW-7`: 8 threads)
-  - [ ] Record HPC node RAM sizes (`HW-13`, `HW-18`) from Slurm job logs
+  - [x] Record HPC node RAM sizes (`HW-13`: 384 GB / 32 GB alloc; `HW-18`: 192 GB) and hardware costs (`~$250` Beowulf total vs. `$7,086+` / `$6,538+` HPC silicon MSRP)
   - [ ] Measure wall power (Watts) under load for ProDesks, ThinkPad, and HPC nodes (`ENG-1`..`ENG-4`)
-  - [ ] Weigh repurposed chassis for e-waste diverted (`EW-1`..`EW-3`) and record estimated refurb cost (`HW-5`, `HW-10`)
+  - [ ] Weigh repurposed chassis for e-waste diverted (`EW-1`..`EW-3`)
 
 ---
 
