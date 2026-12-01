@@ -10,7 +10,7 @@ from network.transceiver import TensorTransceiver
 from models.registry import get_spec
 from engine.partitioner import HeteroPartitioner, gather_cluster_gflops
 from engine.scheduler import Pipeline1F1BScheduler
-from engine.runner import run_train, run_infer
+from engine.runner import run_train, run_infer, run_profile
 
 logging.basicConfig(level=logging.INFO, format="[%(asctime)s] [Stage %(process)d] [%(levelname)s] %(message)s")
 
@@ -23,7 +23,7 @@ def main():
                         help="Dir with stage{i}.pt saved by training.train_local (optional)")
     parser.add_argument("--no-pretrained", action="store_true",
                         help="Skip ImageNet weights (avoids a download; fine for pure timing runs)")
-    parser.add_argument("--mode", choices=["synthetic", "train", "infer"], default="synthetic",
+    parser.add_argument("--mode", choices=["synthetic", "train", "infer", "profile"], default="synthetic",
                         help="synthetic: one random-data iteration (connectivity self-test)")
     parser.add_argument("--data-dir", type=str, default="/shared/data", help="Dir holding malaria_128.npz")
     parser.add_argument("--epochs", type=int, default=3)
@@ -37,7 +37,12 @@ def main():
     parser.add_argument("--infer-batch-sizes", type=int, nargs="+", default=[1, 8, 32])
     parser.add_argument("--partition", choices=["auto", "flops", "static"], default="auto",
                         help="auto: FLOPS-weighted split (falls back to static when --weights-dir is set)")
+    parser.add_argument("--layer-counts", type=int, nargs="+")
+    parser.add_argument("--profile-warmup-steps", type=int, default=2)
+    parser.add_argument("--profile-steps", type=int, default=10)
     args = parser.parse_args()
+    if args.profile_warmup_steps < 0 or args.profile_steps < 1:
+        parser.error("Profile warmup must be nonnegative and measured steps positive")
 
     # Load cluster config
     try:
@@ -55,6 +60,10 @@ def main():
 
     # Setup ZeroMQ communication first so stages can exchange FLOPS benchmarks
     num_stages = len(config["stages"])
+    if args.layer_counts is not None:
+        if (len(args.layer_counts) != num_stages or min(args.layer_counts) < 1
+                or sum(args.layer_counts) != spec.num_layers):
+            parser.error(f"Expected {num_stages} positive layer counts summing to {spec.num_layers}")
     transceiver = TensorTransceiver(stage_id=stage_id, config=config)
 
     # Determine layer split across stages
@@ -64,9 +73,10 @@ def main():
     args.model_name = model_name
 
     use_flops = (args.partition == "flops") or (args.partition == "auto" and not args.weights_dir)
-    layer_counts = None
+    layer_counts = args.layer_counts
+    use_flops = use_flops and layer_counts is None
     node_gflops = None
-    if args.weights_dir and args.partition == "auto":
+    if layer_counts is None and args.weights_dir and args.partition == "auto":
         part_path = os.path.join(args.weights_dir, "partition.json")
         if os.path.exists(part_path):
             with open(part_path, "r") as f:
@@ -81,6 +91,12 @@ def main():
         layer_counts = [dist[i] for i in range(num_stages)]
         if stage_id == 0:
             logging.info(f"FLOPS-weighted partition: gflops={ {k: round(v, 2) for k, v in node_gflops.items()} } -> layers={layer_counts}")
+    if args.mode == "profile" and layer_counts is None:
+        if model_name == "scienceqa_smolvlm" and num_stages == 5:
+            layer_counts = [3, 8, 8, 8, 3]
+        else:
+            base, extra = divmod(spec.num_layers, num_stages)
+            layer_counts = [base + (i < extra) for i in range(num_stages)]
     args.layer_counts = layer_counts
     args.node_gflops = {str(k): round(v, 2) for k, v in node_gflops.items()} if node_gflops else None
 
@@ -109,6 +125,9 @@ def main():
 
     logging.info(f"Stage {stage_id} initialized successfully! Ready for 1F1B execution.")
 
+    if args.mode == "profile":
+        run_profile(stage_id, num_stages, local_stage_model, scheduler, transceiver, config, args)
+        return
     if args.mode == "train":
         run_train(stage_id, len(config["stages"]), local_stage_model, scheduler, transceiver, config, args)
         return

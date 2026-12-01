@@ -1,5 +1,6 @@
 import torch
 import logging
+import time
 
 class Pipeline1F1BScheduler:
     """
@@ -20,14 +21,19 @@ class Pipeline1F1BScheduler:
         self.saved_activations = []
         # Per-micro-batch losses (terminal stage only), consumed by benchmarking
         self.loss_history = []
+        self.profile_times = None
 
     def forward_step(self, input_tensor=None):
         """Executes forward pass for one micro-batch and forwards output downstream."""
         if self.stage_id > 0:
             input_tensor = self.transceiver.recv_forward()
 
+        started = time.perf_counter() if self.profile_times is not None else 0
         input_tensor.requires_grad_()
         output_tensor = self.model(input_tensor)
+
+        if self.profile_times is not None:
+            self.profile_times["forward_s"] += time.perf_counter() - started
 
         # Save for backward pass
         self.saved_activations.append((input_tensor, output_tensor))
@@ -41,6 +47,7 @@ class Pipeline1F1BScheduler:
         input_tensor, output_tensor = self.saved_activations.pop(0)
 
         if self.stage_id == self.num_stages - 1:
+            started = time.perf_counter() if self.profile_times is not None else 0
             # Terminal stage: compute loss
             loss = self.criterion(output_tensor, target_labels)
             self.loss_history.append(loss.item())
@@ -50,9 +57,12 @@ class Pipeline1F1BScheduler:
             incoming_grad = input_tensor.grad
         else:
             grad_output = self.transceiver.recv_backward()
+            started = time.perf_counter() if self.profile_times is not None else 0
             torch.autograd.backward(output_tensor, grad_tensors=grad_output)
             incoming_grad = input_tensor.grad
 
+        if self.profile_times is not None:
+            self.profile_times["backward_s"] += time.perf_counter() - started
         if self.stage_id > 0:
             self.transceiver.send_backward(incoming_grad)
 
@@ -94,5 +104,8 @@ class Pipeline1F1BScheduler:
 
         # Step optimizer and reset gradients
         if self.optimizer:
+            started = time.perf_counter() if self.profile_times is not None else 0
             self.optimizer.step()
             self.optimizer.zero_grad()
+            if self.profile_times is not None:
+                self.profile_times["optimizer_s"] += time.perf_counter() - started

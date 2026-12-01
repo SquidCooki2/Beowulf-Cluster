@@ -63,3 +63,60 @@ We are in the process of development, so full write-ups will come soon!
 └── docs/                   # Cluster setup (cluster_setup.md), HPC guide, and research blueprints
 ```
 ---
+
+## Profile four-node training splits
+
+Run from `prodesk2` with the shared environment, ScienceQA dataset, and pretrained
+SmolVLM cache prepared as described in `docs/hpc_setup_and_benchmarking.md`.
+The four-node launcher forwards these options to every stage. In `config_4node.json`,
+keep `micro_batch_size` at 4 and `num_microbatches` at 8 for both runs (32 examples
+per optimizer update). Use fresh run IDs to avoid mixing old and new stage reports.
+
+```bash
+bash launch_cluster_4node.sh --mode profile --model scienceqa_smolvlm \
+  --layer-counts 7 9 8 6 --profile-warmup-steps 2 --profile-steps 10 \
+  --data-dir /shared/data --run-id profile-smolvlm-baseline
+
+bash launch_cluster_4node.sh --mode profile --model scienceqa_smolvlm \
+  --layer-counts 6 10 8 6 --profile-warmup-steps 2 --profile-steps 10 \
+  --data-dir /shared/data --run-id profile-smolvlm-candidate
+
+python3 -m benchmark.compare_profiles \
+  results/profile-smolvlm-baseline results/profile-smolvlm-candidate
+```
+
+The recorded `[7, 9, 8, 6]` split is the baseline. `[6, 10, 8, 6]` is a candidate
+to measure. Explicit counts override automatic partition selection and also work
+with `--mode train`. SmolVLM counts must sum to 30. For MobileNetV2, use
+`--model malaria_mobilenet` and counts summing to 19, for example `--layer-counts 5 5 5 4`.
+
+Profile mode performs real training updates, with two warmup steps and ten measured
+steps by default. It cycles through deterministic training epochs if necessary.
+It skips validation, test evaluation, and checkpoint writes. Each stage writes
+`profile_stage<N>.json`. Timings are totals over measured steps, with forward,
+backward (including loss), optimizer (including gradient reset), batch preparation,
+serialization plus send, receive waiting, and deserialization reported separately.
+Transfer counters exclude synchronization and warmup. Peak RSS is the process
+lifetime peak, including model and data loading. Stage 0 measures examples/second
+through a final completion handshake after every stage's optimizer has finished;
+this includes handshake overhead. Warmup completion is synchronized before timing.
+
+The comparison rejects incomplete runs or different training settings, software,
+node order, hardware, and thread settings. Keep datasets and starting weights
+identical between runs. It ranks measured throughput and suggests an adjacent
+one-layer move using stage compute totals. This suggestion requires another run;
+it does not predict a speedup. Repeat runs to assess noise before choosing a split.
+
+For a local smoke test, create a small temporary `malaria_128.npz` containing `x`
+(uint8 images shaped `[N, 128, 128, 3]`) and `y` (int64 class labels), then run:
+
+```bash
+python3 -m benchmark.launch_local --config config_4node.json -- \
+  --mode profile --model malaria_mobilenet --no-pretrained --threads 1 \
+  --layer-counts 5 5 5 4 --profile-warmup-steps 1 --profile-steps 2 \
+  --data-dir /tmp/beowulf-fixture --results-dir /tmp/beowulf-profile --run-id smoke
+python3 -m benchmark.compare_profiles /tmp/beowulf-profile/smoke
+```
+
+Use at least 40 fixture samples to provide one complete training batch. Local
+fixture timings only verify the reporting workflow.

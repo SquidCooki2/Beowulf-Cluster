@@ -151,3 +151,68 @@ def run_infer(stage_id, num_stages, model, transceiver, config, args):
     record["comm"] = transceiver.stats()
     record["peak_rss_mb"] = peak_rss_mb()
     save_json(os.path.join(args.results_dir, args.run_id, f"infer_stage{stage_id}.json"), record)
+
+
+def _profile_barrier(stage_id, num_stages, transceiver):
+    """Gather completion upstream, then release downstream on the existing sockets."""
+    token = torch.zeros(1)
+    if stage_id < num_stages - 1:
+        transceiver.recv_backward()
+    if stage_id > 0:
+        transceiver.send_backward(token)
+        transceiver.recv_forward()
+    if stage_id < num_stages - 1:
+        transceiver.send_forward(token)
+
+
+def run_profile(stage_id, num_stages, model, scheduler, transceiver, config, args):
+    """Short training-only measurement; warmup and synchronization bytes are excluded."""
+    data_mod, x, y, tr, _, _ = _load(stage_id, args)
+    mb, nmb = config["micro_batch_size"], config["num_microbatches"]
+    bs = mb * nmb
+    if len(tr) < bs:
+        raise ValueError("Profile requires at least one complete training batch")
+    rng = np.random.default_rng(args.seed + 100)
+    model.train()
+    times = dict(forward_s=0.0, backward_s=0.0, optimizer_s=0.0, preparation_s=0.0)
+    steps_per_epoch = len(tr) // bs
+    order = None
+    for step in range(args.profile_warmup_steps + args.profile_steps):
+        if step == args.profile_warmup_steps:
+            _profile_barrier(stage_id, num_stages, transceiver)
+            before = transceiver.stats()
+            deserialize_before = transceiver.deserialize_s
+            scheduler.profile_times = times
+            started = time.perf_counter()
+        prep_start = time.perf_counter()
+        epoch, batch = divmod(step, steps_per_epoch)
+        if batch == 0:
+            order = data_mod.epoch_order(tr, epoch, args.seed)
+        ids = order[batch * bs:(batch + 1) * bs]
+        micro = target = None
+        if stage_id == 0:
+            micro = iter([data_mod.to_tensor(x[c], augment=True, rng=rng) for c in _chunks(ids, mb)])
+        if stage_id == num_stages - 1:
+            target = iter([torch.from_numpy(y[c]) for c in _chunks(ids, mb)])
+        if step >= args.profile_warmup_steps:
+            times["preparation_s"] += time.perf_counter() - prep_start
+        scheduler.run_1f1b_epoch(micro, target)
+    after = transceiver.stats()
+    deserialize_s = transceiver.deserialize_s - deserialize_before
+    _profile_barrier(stage_id, num_stages, transceiver)
+    elapsed = time.perf_counter() - started
+    scheduler.profile_times = None
+    record = _base_record(stage_id, num_stages, "profile", args, config)
+    record["config"].pop("epochs")
+    record["config"].pop("partition")
+    record["config"].pop("node_gflops")
+    record["config"].update(warmup_steps=args.profile_warmup_steps, measured_steps=args.profile_steps,
+                             data_dir=os.path.abspath(args.data_dir), train_samples=len(tr),
+                             weights_dir=args.weights_dir, optimizer="Adam", dtype="float32")
+    record.update(nodes=[{k: v for k, v in node.items() if k != "layers"} for node in config["stages"]],
+                  deserialize_s=deserialize_s, complete=True, times=times, comm={k: after[k] - before[k] for k in after},
+                  peak_rss_mb=peak_rss_mb())
+    if stage_id == 0:
+        record.update(elapsed_s=elapsed, examples=args.profile_steps * bs,
+                      examples_per_s=args.profile_steps * bs / elapsed)
+    save_json(os.path.join(args.results_dir, args.run_id, f"profile_stage{stage_id}.json"), record)

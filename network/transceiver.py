@@ -20,6 +20,7 @@ class TensorTransceiver:
         self.context = zmq.Context()
         self.recv_wait_s = self.send_s = 0.0
         self.bytes_sent = self.bytes_recv = 0
+        self.deserialize_s = 0.0
 
         # 1. Receiver Sockets (Bind on local node)
         if self.stage_id > 0:
@@ -98,7 +99,10 @@ class TensorTransceiver:
         meta, data = sock.recv_multipart()  # blocks until upstream/downstream is ready
         self.recv_wait_s += time.perf_counter() - t0
         self.bytes_recv += len(data)
-        return self._deserialize(meta, data)
+        started = time.perf_counter()
+        tensor = self._deserialize(meta, data)
+        self.deserialize_s += time.perf_counter() - started
+        return tensor
 
     def stats(self):
         """Cumulative counters: seconds blocked receiving, seconds serializing+sending, bytes."""
