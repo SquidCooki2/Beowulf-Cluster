@@ -1,6 +1,8 @@
 """Synchronous CPU data-parallel training, one complete MobileNet per worker."""
 import logging
+import os
 from pathlib import Path
+import subprocess
 import time
 
 import numpy as np
@@ -30,6 +32,18 @@ def _evaluate(model, x, y, indices, local_batch):
     return {"loss": loss / count, "acc": correct / count, "n": int(count)}
 
 
+def _interface_for_ip(ip):
+    try:
+        out = subprocess.check_output(["ip", "-o", "-4", "addr", "show"], text=True)
+    except OSError:
+        return None
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) >= 4 and parts[3].split("/")[0] == ip:
+            return parts[1]
+    return None
+
+
 def run_data_train(rank, config, args, spec):
     workers = len(config["stages"])
     batch = config["batch_size"]
@@ -38,6 +52,11 @@ def run_data_train(rank, config, args, spec):
     local_batch = batch // workers
     host = config["stages"][0]["ip"]
     port = config.get("ddp_port", 29500)
+    if not os.environ.get("GLOO_SOCKET_IFNAME"):
+        ifname = _interface_for_ip(config["stages"][rank]["ip"])
+        if ifname:
+            os.environ["GLOO_SOCKET_IFNAME"] = ifname
+            logging.info("Rank %d binding Gloo to interface %s (%s)", rank, ifname, config["stages"][rank]["ip"])
     dist.init_process_group("gloo", init_method=f"tcp://{host}:{port}", rank=rank, world_size=workers)
     try:
         # Only the head prepares shared dataset files and downloads initial weights.

@@ -1,0 +1,68 @@
+{
+  "kind": "train",
+  "platform": "engine",
+  "run_id": "engine-malaria-4node-data",
+  "model": "malaria_mobilenet",
+  "system": {
+    "hostname": "prodesk2",
+    "os": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Core(TM) i5-9500T CPU @ 2.20GHz",
+    "cpu_count": 6,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "device": "cpu",
+    "commit": "ba66026",
+    "slurm_job_id": null
+  },
+  "peak_rss_mb": 1921.5,
+  "config": {
+    "parallelism": "data",
+    "world_size": 4,
+    "batch_size": 32,
+    "local_batch_size": 8,
+    "seed": 0,
+    "epochs": 3,
+    "limit": null,
+    "lr": 0.0001,
+    "devices": [
+      "HP_ProDesk_400_G5",
+      "HP_ProDesk_400_G5",
+      "HP_ProDesk_400_G5",
+      "Lenovo_ThinkPad_i5_8265U"
+    ]
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_s": 158.66984569400006,
+      "images_per_s": 138.75352247117306,
+      "train_loss": 0.13624631331387801,
+      "val_s": 3.5451229870000134,
+      "val_loss": 0.10911377829684493,
+      "val_acc": 0.9629898403483309
+    },
+    {
+      "epoch": 2,
+      "train_s": 157.37018976000013,
+      "images_per_s": 139.89943097594178,
+      "train_loss": 0.10228774421317254,
+      "val_s": 3.5090356529999553,
+      "val_loss": 0.10721147498268024,
+      "val_acc": 0.966255442670537
+    },
+    {
+      "epoch": 3,
+      "train_s": 162.91608658400014,
+      "images_per_s": 135.1370540603335,
+      "train_loss": 0.09141886213676519,
+      "val_s": 3.478672204000077,
+      "val_loss": 0.09008962841878224,
+      "val_acc": 0.9713352685050798
+    }
+  ],
+  "test": {
+    "loss": 0.09679410296576084,
+    "acc": 0.9698838896952104,
+    "n": 2756
+  }
+}
