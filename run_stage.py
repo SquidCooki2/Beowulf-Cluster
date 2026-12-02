@@ -15,7 +15,8 @@ from engine.runner import run_train, run_infer, run_profile
 logging.basicConfig(level=logging.INFO, format="[%(asctime)s] [Stage %(process)d] [%(levelname)s] %(message)s")
 
 def main():
-    parser = argparse.ArgumentParser(description="Run 1F1B Pipeline Stage Daemon")
+    parser = argparse.ArgumentParser(description="Run a cluster training or inference worker")
+    parser.add_argument("--parallelism", choices=["pipeline", "data"], help="Override the cluster strategy")
     parser.add_argument("--stage", type=int, required=True, help="Stage ID (0 to 4)")
     parser.add_argument("--config", type=str, default="/shared/pipe1f1b/config.json", help="Path to config.json")
     parser.add_argument("--model", type=str, default=None, help="Registered model name (default: config 'model')")
@@ -58,6 +59,23 @@ def main():
     spec = get_spec(model_name)
     logging.info(f"Initializing Stage {stage_id} on {stage_info['hostname']} ({stage_info['ip']}) - Device: {stage_info['device_type']} - Model: {model_name}")
 
+    if args.threads:
+        torch.set_num_threads(args.threads)
+    torch.manual_seed(args.seed)
+    args.model_name = model_name
+
+    strategy = args.parallelism or config.get("parallelism", "pipeline")
+    if strategy not in ("pipeline", "data"):
+        parser.error(f"Unknown parallelism strategy: {strategy}")
+    if strategy == "data":
+        if args.mode != "train" or model_name != "malaria_mobilenet":
+            parser.error("Data parallelism currently supports --mode train --model malaria_mobilenet")
+        if args.layer_counts or args.partition != "auto":
+            parser.error("Layer partitioning options apply only to pipeline parallelism")
+        from engine.data_parallel import run_data_train
+        run_data_train(stage_id, config, args, spec)
+        return
+
     # Setup ZeroMQ communication first so stages can exchange FLOPS benchmarks
     num_stages = len(config["stages"])
     if args.layer_counts is not None:
@@ -65,12 +83,6 @@ def main():
                 or sum(args.layer_counts) != spec.num_layers):
             parser.error(f"Expected {num_stages} positive layer counts summing to {spec.num_layers}")
     transceiver = TensorTransceiver(stage_id=stage_id, config=config)
-
-    # Determine layer split across stages
-    if args.threads:
-        torch.set_num_threads(args.threads)
-    torch.manual_seed(args.seed)
-    args.model_name = model_name
 
     use_flops = (args.partition == "flops") or (args.partition == "auto" and not args.weights_dir)
     layer_counts = args.layer_counts

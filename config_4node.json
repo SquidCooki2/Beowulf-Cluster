@@ -1,5 +1,7 @@
 {
   "cluster_name": "AgriBeowulf-4Node-Hetero",
+  "parallelism": "pipeline",
+  "ddp_port": 29500,
   "stages": [
     {
       "stage_id": 0,

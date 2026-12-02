@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# 4-Node 1F1B Cluster Launcher (3x HP ProDesk 400 G5 + 1x Lenovo ThinkPad on 192.168.1.0/24)
+# 4-Node Cluster Launcher (3x HP ProDesk 400 G5 + 1x Lenovo ThinkPad on 192.168.1.0/24)
 # Execute from Head Node: prodesk2 (192.168.1.12)
 # Any arguments are forwarded to run_stage.py on every node, e.g.:
 #   bash launch_cluster_4node.sh --mode synthetic --no-pretrained
@@ -22,7 +22,7 @@ if [ "$#" -gt 0 ]; then
 fi
 
 echo "=========================================================="
-echo "Launching 4-Node 1F1B Beowulf Cluster (prodesk2 -> prodesk1 -> prodesk3 -> thinkpad1)"
+echo "Launching 4-Node Beowulf Cluster (prodesk2 -> prodesk1 -> prodesk3 -> thinkpad1)"
 echo "=========================================================="
 
 echo "[+] Starting Worker Stages (3 -> 1) over SSH..."
@@ -44,7 +44,9 @@ sleep 2
 echo "[+] Starting Head Node Stage 0 (prodesk2)..."
 (cd "${SHARED_DIR}" && TORCH_HOME=/shared/torch_cache HF_HOME=/shared/hf_cache "${PYTHON}" run_stage.py --config "${CONFIG}" --stage 0 "$@")
 
-wait $PID_1 $PID_2 $PID_3
+for worker in "$PID_1" "$PID_2" "$PID_3"; do
+    wait "$worker"
+done
 echo "=========================================================="
-echo "1F1B Pipeline execution finished successfully across all 4 nodes!"
+echo "Cluster execution finished successfully across all 4 nodes!"
 echo "=========================================================="

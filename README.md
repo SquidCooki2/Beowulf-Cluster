@@ -12,7 +12,7 @@ RAM was salvaged from the ThinkCentres, and one 8 GB RAM stick was successfully 
 
 A laptop is being added as the fourth node to introduce a different hardware platform alongside the three ProDesks. Its model, CPU, RAM, and other specifications will be documented once available.
 
-The existing three-node setup uses `config_3node.json` and `launch_cluster_3node.sh`. Configuration and launch instructions for the four-node setup are pending integration of the laptop. The original five-node configuration and launcher remain in the repository for reference.
+The existing three-node setup uses `config_3node.json` and `launch_cluster_3node.sh`. The four-node launcher includes the ThinkPad as the fourth worker. The original five-node configuration and launcher remain in the repository for reference.
 
 ## Write-ups coming soon!
 We are in the process of development, so full write-ups will come soon!
@@ -63,6 +63,19 @@ We are in the process of development, so full write-ups will come soon!
 └── docs/                   # Cluster setup (cluster_setup.md), HPC guide, and research blueprints
 ```
 ---
+
+## Train MobileNet on four nodes
+
+From prodesk2, run either command from the shared checkout. Use distinct run IDs to keep results from both strategies.
+
+```bash
+bash launch_cluster_4node.sh --mode train --parallelism pipeline --run-id mobilenet-pipeline
+bash launch_cluster_4node.sh --mode train --parallelism data --run-id mobilenet-data
+```
+
+The CLI overrides `parallelism` in `config_4node.json` (default `pipeline`). Pipeline training divides the model into stages and takes one optimizer step per eight microbatches of four images. Data training uses Gloo and one full MobileNet per node. With global `batch_size: 32`, each worker processes eight different images before the synchronized Adam update. Keep the two global batch sizes equal for comparisons. Data mode requires a global batch divisible by the worker count and the same dataset on all workers (default `/shared/data`). The rendezvous uses the first node's IP and `ddp_port` (default 29500).
+
+Data mode writes cluster metrics to `results/<run-id>/train.json` and the full model to `weights/model.pt`. Pass that weights directory to another MobileNet data-mode run to initialize from those weights with a fresh optimizer. Pipeline runs use per-stage checkpoints. Data mode currently supports MobileNet training only.
 
 ## Profile four-node training splits
 

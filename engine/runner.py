@@ -46,7 +46,7 @@ def _base_record(stage_id, num_stages, kind, args, config):
         "kind": kind, "platform": args.platform_label, "run_id": args.run_id,
         "stage": stage_id, "num_stages": num_stages, "model": args.model_name,
         "system": system_info("cpu"),
-        "config": {"micro_batch_size": config["micro_batch_size"],
+        "config": {"parallelism": "pipeline", "micro_batch_size": config["micro_batch_size"],
                    "num_microbatches": config["num_microbatches"],
                    "batch_size": config["micro_batch_size"] * config["num_microbatches"],
                    "lr": config["learning_rate"], "limit": args.limit, "seed": args.seed,
