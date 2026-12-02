@@ -1,0 +1,221 @@
+---
+# ==============================================================================
+# Idempotent Ansible Playbook for Heterogeneous Beowulf 1F1B Cluster
+# Replaces brittle golden disk images across mismatched donated hardware.
+# ==============================================================================
+
+- name: "Play 1: Base OS, Security Hardening, Users, and Firewall (All Nodes)"
+  hosts: cluster
+  become: true
+  tasks:
+    - name: Update apt cache and apply security upgrades
+      ansible.builtin.apt:
+        update_cache: true
+        upgrade: safe
+        cache_valid_time: 3600
+
+    - name: Install base system packages
+      ansible.builtin.apt:
+        name:
+          - nfs-common
+          - ufw
+          - openssh-server
+          - python3
+          - python3-venv
+          - python3-pip
+          - rsync
+          - unattended-upgrades
+        state: present
+
+    - name: Enable unattended security upgrades
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/20auto-upgrades
+        mode: "0644"
+        content: |
+          APT::Periodic::Update-Package-Lists "1";
+          APT::Periodic::Unattended-Upgrade "1";
+
+    - name: Populate static /etc/hosts entries for all cluster nodes
+      ansible.builtin.lineinfile:
+        path: /etc/hosts
+        regexp: ".*\\s+{{ item }}$"
+        line: "{{ hostvars[item].ansible_host }} {{ item }}"
+        state: present
+      loop: "{{ groups['cluster'] }}"
+
+    - name: Create unprivileged service user ({{ beowulf_user }})
+      ansible.builtin.user:
+        name: "{{ beowulf_user }}"
+        shell: /bin/bash
+        create_home: true
+        state: present
+
+    - name: Ensure .ssh directory exists for {{ beowulf_user }}
+      ansible.builtin.file:
+        path: "/home/{{ beowulf_user }}/.ssh"
+        state: directory
+        owner: "{{ beowulf_user }}"
+        group: "{{ beowulf_user }}"
+        mode: "0700"
+
+    - name: Disable SSH password authentication
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "^#?PasswordAuthentication\\s+"
+        line: "PasswordAuthentication no"
+        state: present
+      notify: Restart sshd
+
+    - name: Enable SSH public key authentication
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "^#?PubkeyAuthentication\\s+"
+        line: "PubkeyAuthentication yes"
+        state: present
+      notify: Restart sshd
+
+    - name: Set UFW default incoming policy to deny
+      community.general.ufw:
+        direction: incoming
+        policy: deny
+
+    - name: Allow SSH from cluster subnet ({{ cluster_cidr }})
+      community.general.ufw:
+        rule: allow
+        from_ip: "{{ cluster_cidr }}"
+        port: "22"
+        proto: tcp
+
+    - name: Allow ZeroMQ forward/backward tensor ports ({{ zmq_port_range }}) from cluster subnet
+      community.general.ufw:
+        rule: allow
+        from_ip: "{{ cluster_cidr }}"
+        port: "{{ zmq_port_range }}"
+        proto: tcp
+
+    - name: Enable UFW firewall
+      community.general.ufw:
+        state: enabled
+
+  handlers:
+    - name: Restart sshd
+      ansible.builtin.service:
+        name: ssh
+        state: restarted
+
+- name: "Play 2: Head Node NFS Export, SSH Keygen, and Python Environment"
+  hosts: head
+  become: true
+  tasks:
+    - name: Install NFS server on head node
+      ansible.builtin.apt:
+        name: nfs-kernel-server
+        state: present
+
+    - name: Allow NFS traffic from cluster subnet on head node
+      community.general.ufw:
+        rule: allow
+        from_ip: "{{ cluster_cidr }}"
+        port: "{{ item.port }}"
+        proto: "{{ item.proto }}"
+      loop:
+        - { port: "2049", proto: "tcp" }
+        - { port: "111", proto: "tcp" }
+        - { port: "111", proto: "udp" }
+
+    - name: Generate ed25519 SSH keypair for {{ beowulf_user }} on head node
+      ansible.builtin.user:
+        name: "{{ beowulf_user }}"
+        generate_ssh_key: true
+        ssh_key_type: ed25519
+        ssh_key_file: "/home/{{ beowulf_user }}/.ssh/id_ed25519"
+
+    - name: Read head node {{ beowulf_user }} public key
+      ansible.builtin.slurp:
+        src: "/home/{{ beowulf_user }}/.ssh/id_ed25519.pub"
+      register: head_pubkey
+
+    - name: Create {{ shared_root }} and cache/data subdirectories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: "{{ beowulf_user }}"
+        group: "{{ beowulf_user }}"
+        mode: "0755"
+      loop:
+        - "{{ shared_root }}"
+        - "{{ repo_dir }}"
+        - "{{ shared_root }}/data"
+        - "{{ shared_root }}/torch_cache"
+        - "{{ shared_root }}/hf_cache"
+
+    - name: Export {{ shared_root }} via NFS to {{ cluster_cidr }}
+      ansible.builtin.lineinfile:
+        path: /etc/exports
+        regexp: "^{{ shared_root }}\\s+"
+        line: "{{ shared_root }} {{ cluster_cidr }}(rw,sync,no_subtree_check)"
+        state: present
+      notify: Reload NFS exports
+
+    - name: Sync repository code into {{ repo_dir }}
+      ansible.posix.synchronize:
+        src: "{{ playbook_dir }}/../"
+        dest: "{{ repo_dir }}/"
+        delete: false
+        rsync_opts:
+          - "--exclude=.git"
+          - "--exclude=.torch_cache"
+          - "--exclude=__pycache__"
+          - "--exclude=*.pptx"
+
+    - name: Ensure {{ repo_dir }} ownership belongs to {{ beowulf_user }}
+      ansible.builtin.file:
+        path: "{{ repo_dir }}"
+        owner: "{{ beowulf_user }}"
+        group: "{{ beowulf_user }}"
+        recurse: true
+
+    - name: Create Python virtual environment and install CPU-only PyTorch
+      ansible.builtin.pip:
+        name:
+          - torch>=2.2.0
+          - torchvision>=0.17.0
+        extra_args: "--index-url https://download.pytorch.org/whl/cpu"
+        virtualenv: "{{ venv_dir }}"
+        virtualenv_command: "python3 -m venv"
+
+    - name: Install remaining Python dependencies from requirements.txt
+      ansible.builtin.pip:
+        requirements: "{{ repo_dir }}/requirements.txt"
+        virtualenv: "{{ venv_dir }}"
+
+  handlers:
+    - name: Reload NFS exports
+      ansible.builtin.command: exportfs -ra
+      changed_when: true
+
+- name: "Play 3: Worker SSH Key Distribution and NFS Mount"
+  hosts: workers
+  become: true
+  tasks:
+    - name: Authorize head node {{ beowulf_user }} ed25519 key on workers
+      ansible.posix.authorized_key:
+        user: "{{ beowulf_user }}"
+        key: "{{ hostvars[groups['head'][0]].head_pubkey.content | b64decode }}"
+        state: present
+
+    - name: Ensure {{ shared_root }} mount point exists on workers
+      ansible.builtin.file:
+        path: "{{ shared_root }}"
+        state: directory
+        owner: "{{ beowulf_user }}"
+        group: "{{ beowulf_user }}"
+        mode: "0755"
+
+    - name: Mount {{ shared_root }} from head node via NFS
+      ansible.posix.mount:
+        path: "{{ shared_root }}"
+        src: "{{ hostvars[groups['head'][0]].ansible_host }}:{{ shared_root }}"
+        fstype: nfs
+        opts: defaults,_netdev
+        state: mounted
