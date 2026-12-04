@@ -46,12 +46,8 @@ def main():
         parser.error("Profile warmup must be nonnegative and measured steps positive")
 
     # Load cluster config
-    try:
-        with open(args.config, "r") as f:
-            config = json.load(f)
-    except FileNotFoundError:
-        with open("config.json", "r") as f:
-            config = json.load(f)
+    with open(args.config, "r") as f:
+        config = json.load(f)
 
     stage_id = args.stage
     stage_info = config["stages"][stage_id]

@@ -1,5 +1,7 @@
 # HPC Setup & Benchmark Guide (UNC Charlotte)
 
+For matched 3-node and 4-node CPU pipeline experiments, use the [Slurm + ZeroMQ pipeline guide](hpc_pipeline.md). The single-node benchmarks below remain supplementary baselines.
+
 How to run the benchmarked models (`malaria_mobilenet` by default, or `scienceqa_smolvlm`) on the UNC Charlotte HPC (CPU and GPU) so they can be compared with the Beowulf engine. Both platforms run the same model code, the same data split and the same recipe. See [Fairness checklist](#fairness-checklist) before you trust any speedup number.
 
 > [!NOTE]
