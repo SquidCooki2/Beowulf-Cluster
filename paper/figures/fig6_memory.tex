@@ -26,7 +26,8 @@
 
 \nextgroupplot[
     title={(a) Peak Host Memory (\texttt{peak\_rss\_mb})},
-    symbolic x coords={3N-S0,3N-Wkr,4N-S0,4N-Wkr,HPC-CPU,HPC-GPU},
+    symbolic x coords={3N-S0,3N-Wkr,4N-S0,4N-Wkr,HPC-CPU,HPC-3N,HPC-4N,HPC-GPU},
+    enlarge x limits=0.14,
     ylabel={Peak Host RSS (MB)},
     ymax=15500,
     ytick={0,3000,6000,9000,12000,15000},
@@ -34,8 +35,8 @@
     legend to name=memenergylegend,
     legend style={legend columns=2, font=\scriptsize, /tikz/every even column/.append style={column sep=10pt}},
 ]
-\addplot[fill=blue!55!white, draw=blue!75!black] coordinates {(3N-S0,1950) (3N-Wkr,397) (4N-S0,2009) (4N-Wkr,404) (HPC-CPU,3046) (HPC-GPU,2962)};
-\addplot[fill=teal!55!white, draw=teal!75!black] coordinates {(3N-S0,3289) (3N-Wkr,1992) (4N-S0,3112) (4N-Wkr,2036) (HPC-CPU,11923) (HPC-GPU,2467)};
+\addplot[fill=blue!55!white, draw=blue!75!black] coordinates {(3N-S0,1950) (3N-Wkr,397) (4N-S0,2009) (4N-Wkr,404) (HPC-CPU,3046) (HPC-3N,2162) (HPC-4N,2206) (HPC-GPU,2962)};
+\addplot[fill=teal!55!white, draw=teal!75!black] coordinates {(3N-S0,3289) (3N-Wkr,1992) (4N-S0,3112) (4N-Wkr,2036) (HPC-CPU,11923) (HPC-3N,3670) (HPC-4N,3510) (HPC-GPU,2467)};
 \draw[red!75!black, thick, dashed] (axis cs:3N-S0,8192) -- (axis cs:HPC-GPU,8192)
     node[pos=0.22, above, font=\tiny\bfseries, text=red!75!black] {8\,GB Limit (8,192\,MB)};
 \legend{\texttt{malaria\_mobilenet}, \texttt{scienceqa\_smolvlm}}
