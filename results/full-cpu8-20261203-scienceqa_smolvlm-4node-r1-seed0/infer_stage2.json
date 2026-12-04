@@ -1,0 +1,52 @@
+{
+  "kind": "infer",
+  "platform": "hpc-cpu-pipeline-4node",
+  "run_id": "full-cpu8-20261203-scienceqa_smolvlm-4node-r1-seed0",
+  "stage": 2,
+  "num_stages": 4,
+  "model": "scienceqa_smolvlm",
+  "system": {
+    "hostname": "gal-c3.charlotte.edu",
+    "os": "Linux-5.14.0-570.49.1.el9_6.x86_64-x86_64-with-glibc2.34",
+    "cpu": "Intel(R) Xeon(R) Gold 6154 CPU @ 3.00GHz",
+    "cpu_count": 36,
+    "torch": "2.5.1+cu121",
+    "torch_threads": 8,
+    "device": "cpu",
+    "commit": "5fb16aa",
+    "slurm_job_id": "26693"
+  },
+  "config": {
+    "parallelism": "pipeline",
+    "micro_batch_size": 4,
+    "num_microbatches": 8,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "limit": null,
+    "seed": 0,
+    "pretrained": true,
+    "epochs": 10,
+    "partition": "auto",
+    "layer_counts": [
+      7,
+      8,
+      8,
+      7
+    ],
+    "node_gflops": null,
+    "devices": [
+      "HPC_CPU",
+      "HPC_CPU",
+      "HPC_CPU",
+      "HPC_CPU"
+    ]
+  },
+  "throughput": {},
+  "comm": {
+    "recv_wait_s": 94.92743129655719,
+    "send_s": 0.4306258298456669,
+    "bytes_sent": 500534666,
+    "bytes_recv": 500466528
+  },
+  "peak_rss_mb": 1982.1328125
+}

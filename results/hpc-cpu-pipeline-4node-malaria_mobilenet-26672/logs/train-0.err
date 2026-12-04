@@ -1,0 +1,8 @@
+[2026-12-03 21:30:36,643] [INFO] Initializing Stage 0 on gal-c1 (gal-c1) - Device: HPC_CPU - Model: malaria_mobilenet
+[2026-12-03 21:30:36,769] [INFO] Stage 0: Bound Backward PULL socket on port 5560
+[2026-12-03 21:30:36,769] [INFO] Stage 0: Connected Forward PUSH socket to gal-c2:5551
+[2026-12-03 21:30:36,769] [INFO] Running local node FLOPS benchmark...
+[2026-12-03 21:30:36,926] [INFO] Local Node Performance: 1004.08 GFLOPS
+[2026-12-03 21:30:36,947] [INFO] FLOPS-weighted partition: gflops={0: 1004.08, 1: 995.46, 2: 1035.71, 3: 994.72} -> layers=[5, 5, 5, 4]
+[2026-12-03 21:30:38,251] [INFO] Stage 0 initialized successfully! Ready for 1F1B execution.
+[2026-12-03 21:30:40,531] [INFO] Stage 0 epoch 1/1: train_s=0.9 (220.8 img/s) recv_wait=0.2s

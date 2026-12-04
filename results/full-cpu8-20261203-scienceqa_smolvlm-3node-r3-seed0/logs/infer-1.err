@@ -1,0 +1,13 @@
+[2026-12-04 04:23:12,003] [INFO] Initializing Stage 1 on gal-c2 (gal-c2) - Device: HPC_CPU - Model: scienceqa_smolvlm
+[2026-12-04 04:23:12,093] [INFO] Stage 1: Bound Forward PULL socket on port 5551
+[2026-12-04 04:23:12,093] [INFO] Stage 1: Bound Backward PULL socket on port 5561
+[2026-12-04 04:23:12,093] [INFO] Stage 1: Connected Forward PUSH socket to gal-c3:5552
+[2026-12-04 04:23:12,093] [INFO] Stage 1: Connected Backward PUSH socket to gal-c1:5560
+`torch_dtype` is deprecated! Use `dtype` instead!
+/users/psadhu2/Beowulf-Cluster/run_stage.py:115: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  local_stage_model.load_state_dict(torch.load(os.path.join(args.weights_dir, f"stage{stage_id}.pt")))
+[2026-12-04 04:23:16,380] [INFO] Loaded weights from /users/psadhu2/Beowulf-Cluster/results/full-cpu8-20261203-scienceqa_smolvlm-3node-r3-seed0/weights
+[2026-12-04 04:23:16,381] [INFO] Stage 1 initialized successfully! Ready for 1F1B execution.
+[2026-12-04 04:24:42,835] [INFO] Stage 1: inference batch=1 done
+[2026-12-04 04:25:10,817] [INFO] Stage 1: inference batch=8 done
+[2026-12-04 04:25:34,122] [INFO] Stage 1: inference batch=32 done

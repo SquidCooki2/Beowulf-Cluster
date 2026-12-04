@@ -1,0 +1,17 @@
+[2026-12-03 22:59:57,300] [INFO] Initializing Stage 0 on gal-c1 (gal-c1) - Device: HPC_CPU - Model: malaria_mobilenet
+[2026-12-03 22:59:57,423] [INFO] Stage 0: Bound Backward PULL socket on port 5560
+[2026-12-03 22:59:57,423] [INFO] Stage 0: Connected Forward PUSH socket to gal-c2:5551
+[2026-12-03 22:59:57,423] [INFO] Running local node FLOPS benchmark...
+[2026-12-03 22:59:57,576] [INFO] Local Node Performance: 1038.67 GFLOPS
+[2026-12-03 22:59:57,631] [INFO] FLOPS-weighted partition: gflops={0: 1038.67, 1: 1001.33, 2: 1003.57} -> layers=[7, 6, 6]
+[2026-12-03 22:59:58,898] [INFO] Stage 0 initialized successfully! Ready for 1F1B execution.
+[2026-12-03 23:01:53,640] [INFO] Stage 0 epoch 1/10: train_s=109.4 (201.3 img/s) recv_wait=14.1s
+[2026-12-03 23:03:46,855] [INFO] Stage 0 epoch 2/10: train_s=109.2 (201.6 img/s) recv_wait=13.6s
+[2026-12-03 23:05:40,063] [INFO] Stage 0 epoch 3/10: train_s=109.2 (201.6 img/s) recv_wait=13.5s
+[2026-12-03 23:07:33,252] [INFO] Stage 0 epoch 4/10: train_s=109.1 (201.8 img/s) recv_wait=13.5s
+[2026-12-03 23:09:25,799] [INFO] Stage 0 epoch 5/10: train_s=109.5 (201.0 img/s) recv_wait=13.5s
+[2026-12-03 23:11:19,672] [INFO] Stage 0 epoch 6/10: train_s=109.4 (201.2 img/s) recv_wait=13.5s
+[2026-12-03 23:13:13,306] [INFO] Stage 0 epoch 7/10: train_s=109.6 (200.9 img/s) recv_wait=13.4s
+[2026-12-03 23:15:06,000] [INFO] Stage 0 epoch 8/10: train_s=109.4 (201.2 img/s) recv_wait=13.5s
+[2026-12-03 23:16:59,378] [INFO] Stage 0 epoch 9/10: train_s=109.4 (201.3 img/s) recv_wait=13.4s
+[2026-12-03 23:18:52,265] [INFO] Stage 0 epoch 10/10: train_s=109.0 (202.1 img/s) recv_wait=13.6s

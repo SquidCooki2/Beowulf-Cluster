@@ -1,0 +1,73 @@
+{
+  "kind": "infer",
+  "platform": "hpc-cpu-pipeline-3node",
+  "run_id": "hpc-cpu-pipeline-3node-scienceqa_smolvlm-26674",
+  "stage": 0,
+  "num_stages": 3,
+  "model": "scienceqa_smolvlm",
+  "system": {
+    "hostname": "gal-c1.charlotte.edu",
+    "os": "Linux-5.14.0-570.49.1.el9_6.x86_64-x86_64-with-glibc2.34",
+    "cpu": "Intel(R) Xeon(R) Gold 6154 CPU @ 3.00GHz",
+    "cpu_count": 36,
+    "torch": "2.5.1+cu121",
+    "torch_threads": 8,
+    "device": "cpu",
+    "commit": "5fb16aa",
+    "slurm_job_id": "26674"
+  },
+  "config": {
+    "parallelism": "pipeline",
+    "micro_batch_size": 4,
+    "num_microbatches": 8,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "limit": 256,
+    "seed": 0,
+    "pretrained": true,
+    "epochs": 1,
+    "partition": "auto",
+    "layer_counts": [
+      10,
+      10,
+      10
+    ],
+    "node_gflops": null,
+    "devices": [
+      "HPC_CPU",
+      "HPC_CPU",
+      "HPC_CPU"
+    ]
+  },
+  "latency_b1": {
+    "n": 26,
+    "mean_ms": 102.81963030306193,
+    "p50_ms": 102.5370666757226,
+    "p95_ms": 103.0969936400652,
+    "p99_ms": 108.33670478314161
+  },
+  "throughput": {
+    "1": {
+      "images_per_s": 16.066388994456943,
+      "elapsed_s": 1.6182852294296026,
+      "n": 26
+    },
+    "8": {
+      "images_per_s": 32.44317246897173,
+      "elapsed_s": 0.8014012817293406,
+      "n": 26
+    },
+    "32": {
+      "images_per_s": 30.518548010015806,
+      "elapsed_s": 0.8519409243017435,
+      "n": 26
+    }
+  },
+  "comm": {
+    "recv_wait_s": 2.512783257290721,
+    "send_s": 0.023311978206038475,
+    "bytes_sent": 23301146,
+    "bytes_recv": 168
+  },
+  "peak_rss_mb": 2434.828125
+}

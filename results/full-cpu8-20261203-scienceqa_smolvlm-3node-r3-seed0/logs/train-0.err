@@ -1,0 +1,18 @@
+[2026-12-04 02:59:57,147] [INFO] Initializing Stage 0 on gal-c1 (gal-c1) - Device: HPC_CPU - Model: scienceqa_smolvlm
+[2026-12-04 02:59:57,281] [INFO] Stage 0: Bound Backward PULL socket on port 5560
+[2026-12-04 02:59:57,281] [INFO] Stage 0: Connected Forward PUSH socket to gal-c2:5551
+[2026-12-04 02:59:57,281] [INFO] Running local node FLOPS benchmark...
+[2026-12-04 02:59:57,439] [INFO] Local Node Performance: 991.55 GFLOPS
+[2026-12-04 02:59:57,466] [INFO] FLOPS-weighted partition: gflops={0: 991.54, 1: 998.45, 2: 1045.93} -> layers=[10, 10, 10]
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-04 03:00:01,037] [INFO] Stage 0 initialized successfully! Ready for 1F1B execution.
+[2026-12-04 03:08:25,116] [INFO] Stage 0 epoch 1/10: train_s=480.9 (17.2 img/s) recv_wait=22.7s
+[2026-12-04 03:16:43,461] [INFO] Stage 0 epoch 2/10: train_s=477.0 (17.3 img/s) recv_wait=22.1s
+[2026-12-04 03:25:00,971] [INFO] Stage 0 epoch 3/10: train_s=475.8 (17.4 img/s) recv_wait=22.1s
+[2026-12-04 03:33:18,457] [INFO] Stage 0 epoch 4/10: train_s=475.9 (17.3 img/s) recv_wait=21.5s
+[2026-12-04 03:41:33,105] [INFO] Stage 0 epoch 5/10: train_s=472.9 (17.5 img/s) recv_wait=19.2s
+[2026-12-04 03:49:46,278] [INFO] Stage 0 epoch 6/10: train_s=471.5 (17.5 img/s) recv_wait=17.4s
+[2026-12-04 03:58:00,569] [INFO] Stage 0 epoch 7/10: train_s=472.7 (17.5 img/s) recv_wait=19.3s
+[2026-12-04 04:06:15,688] [INFO] Stage 0 epoch 8/10: train_s=473.6 (17.4 img/s) recv_wait=21.0s
+[2026-12-04 04:14:31,080] [INFO] Stage 0 epoch 9/10: train_s=473.8 (17.4 img/s) recv_wait=21.2s
+[2026-12-04 04:22:46,685] [INFO] Stage 0 epoch 10/10: train_s=474.0 (17.4 img/s) recv_wait=21.7s

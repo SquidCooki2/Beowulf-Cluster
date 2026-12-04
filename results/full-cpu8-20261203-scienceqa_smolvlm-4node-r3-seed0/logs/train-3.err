@@ -1,0 +1,18 @@
+[2026-12-04 06:52:48,304] [INFO] Initializing Stage 3 on gal-c4 (gal-c4) - Device: HPC_CPU - Model: scienceqa_smolvlm
+[2026-12-04 06:52:48,431] [INFO] Stage 3: Bound Forward PULL socket on port 5553
+[2026-12-04 06:52:48,431] [INFO] Stage 3: Connected Backward PUSH socket to gal-c3:5562
+[2026-12-04 06:52:48,432] [INFO] Running local node FLOPS benchmark...
+[2026-12-04 06:52:48,587] [INFO] Local Node Performance: 1011.73 GFLOPS
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-04 06:52:52,227] [INFO] Stage 3 initialized successfully! Ready for 1F1B execution.
+[2026-12-04 07:00:18,657] [INFO] Stage 3 epoch 1/10: train_s=426.1 (19.4 img/s) recv_wait=214.2s val_acc=0.3495 train_loss=1.2475
+[2026-12-04 07:07:39,123] [INFO] Stage 3 epoch 2/10: train_s=420.0 (19.7 img/s) recv_wait=213.3s val_acc=0.3485 train_loss=1.1977
+[2026-12-04 07:14:55,990] [INFO] Stage 3 epoch 3/10: train_s=416.6 (19.8 img/s) recv_wait=212.2s val_acc=0.3408 train_loss=1.1449
+[2026-12-04 07:22:14,462] [INFO] Stage 3 epoch 4/10: train_s=418.0 (19.8 img/s) recv_wait=213.7s val_acc=0.3766 train_loss=1.1063
+[2026-12-04 07:29:31,934] [INFO] Stage 3 epoch 5/10: train_s=417.1 (19.8 img/s) recv_wait=212.7s val_acc=0.3630 train_loss=1.0713
+[2026-12-04 07:36:51,468] [INFO] Stage 3 epoch 6/10: train_s=419.2 (19.7 img/s) recv_wait=214.8s val_acc=0.3863 train_loss=1.0181
+[2026-12-04 07:44:11,859] [INFO] Stage 3 epoch 7/10: train_s=419.7 (19.7 img/s) recv_wait=215.4s val_acc=0.4017 train_loss=0.9493
+[2026-12-04 07:51:34,386] [INFO] Stage 3 epoch 8/10: train_s=421.8 (19.6 img/s) recv_wait=217.5s val_acc=0.4347 train_loss=0.8588
+[2026-12-04 07:58:57,039] [INFO] Stage 3 epoch 9/10: train_s=421.9 (19.6 img/s) recv_wait=217.4s val_acc=0.4366 train_loss=0.7672
+[2026-12-04 08:06:19,091] [INFO] Stage 3 epoch 10/10: train_s=421.4 (19.6 img/s) recv_wait=216.9s val_acc=0.4802 train_loss=0.6375
+[2026-12-04 08:06:39,656] [INFO] Test acc=0.4865

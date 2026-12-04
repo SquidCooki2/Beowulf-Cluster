@@ -1,0 +1,172 @@
+{
+  "kind": "train",
+  "platform": "hpc-cpu-pipeline-4node",
+  "run_id": "full-cpu8-20261203-malaria_mobilenet-4node-r2-seed0",
+  "stage": 1,
+  "num_stages": 4,
+  "model": "malaria_mobilenet",
+  "system": {
+    "hostname": "gal-c2.charlotte.edu",
+    "os": "Linux-5.14.0-570.49.1.el9_6.x86_64-x86_64-with-glibc2.34",
+    "cpu": "Intel(R) Xeon(R) Gold 6154 CPU @ 3.00GHz",
+    "cpu_count": 36,
+    "torch": "2.5.1+cu121",
+    "torch_threads": 8,
+    "device": "cpu",
+    "commit": "5fb16aa",
+    "slurm_job_id": "26688"
+  },
+  "config": {
+    "parallelism": "pipeline",
+    "micro_batch_size": 4,
+    "num_microbatches": 8,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "limit": null,
+    "seed": 0,
+    "pretrained": true,
+    "epochs": 10,
+    "partition": "auto",
+    "layer_counts": [
+      5,
+      4,
+      5,
+      5
+    ],
+    "node_gflops": {
+      "0": 1024.71,
+      "1": 1008.38,
+      "2": 1025.49,
+      "3": 1014.56
+    },
+    "devices": [
+      "HPC_CPU",
+      "HPC_CPU",
+      "HPC_CPU",
+      "HPC_CPU"
+    ]
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_s": 92.96335382387042,
+      "val_s": 4.020808797329664,
+      "images_per_s": 236.82450228411295,
+      "comm": {
+        "recv_wait_s": 41.11526023223996,
+        "send_s": 1.7372550033032894,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 2,
+      "train_s": 91.17957841232419,
+      "val_s": 3.699750889092684,
+      "images_per_s": 241.4575761739235,
+      "comm": {
+        "recv_wait_s": 39.402855172753334,
+        "send_s": 1.732043568044901,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 3,
+      "train_s": 90.89400671049953,
+      "val_s": 4.116555936634541,
+      "images_per_s": 242.21619000823347,
+      "comm": {
+        "recv_wait_s": 39.36648018285632,
+        "send_s": 1.7005724646151066,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 4,
+      "train_s": 90.84240919351578,
+      "val_s": 3.26427061855793,
+      "images_per_s": 242.35376621397967,
+      "comm": {
+        "recv_wait_s": 39.63335755467415,
+        "send_s": 1.6779385134577751,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 5,
+      "train_s": 90.80048331990838,
+      "val_s": 3.649846877902746,
+      "images_per_s": 242.46566973033833,
+      "comm": {
+        "recv_wait_s": 39.63839375972748,
+        "send_s": 1.6803006567060947,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 6,
+      "train_s": 90.81553657725453,
+      "val_s": 4.1086301021277905,
+      "images_per_s": 242.42547949129312,
+      "comm": {
+        "recv_wait_s": 39.60567881911993,
+        "send_s": 1.680696077644825,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 7,
+      "train_s": 90.8926159478724,
+      "val_s": 4.055919729173183,
+      "images_per_s": 242.21989619735822,
+      "comm": {
+        "recv_wait_s": 39.708885975182056,
+        "send_s": 1.6853968799114227,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 8,
+      "train_s": 90.85216602310538,
+      "val_s": 3.67739050462842,
+      "images_per_s": 242.32773926821872,
+      "comm": {
+        "recv_wait_s": 39.67621335014701,
+        "send_s": 1.6856957450509071,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 9,
+      "train_s": 90.87461913004518,
+      "val_s": 3.7016015388071537,
+      "images_per_s": 242.2678654476035,
+      "comm": {
+        "recv_wait_s": 39.68921560049057,
+        "send_s": 1.6855274960398674,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    },
+    {
+      "epoch": 10,
+      "train_s": 90.79363579303026,
+      "val_s": 3.7036135606467724,
+      "images_per_s": 242.48395614629686,
+      "comm": {
+        "recv_wait_s": 39.634423818439245,
+        "send_s": 1.6844722144305706,
+        "bytes_sent": 1082625792,
+        "bytes_recv": 1082130432
+      }
+    }
+  ],
+  "peak_rss_mb": 592.0703125
+}

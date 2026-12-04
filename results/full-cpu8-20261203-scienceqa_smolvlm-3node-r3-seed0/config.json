@@ -1,0 +1,35 @@
+{
+  "cluster_name": "hpc-cpu-pipeline",
+  "parallelism": "pipeline",
+  "model": "scienceqa_smolvlm",
+  "batch_size": 32,
+  "micro_batch_size": 4,
+  "num_microbatches": 8,
+  "learning_rate": 0.0001,
+  "stages": [
+    {
+      "stage_id": 0,
+      "hostname": "gal-c1",
+      "ip": "gal-c1",
+      "device_type": "HPC_CPU",
+      "fwd_port": 5550,
+      "bwd_port": 5560
+    },
+    {
+      "stage_id": 1,
+      "hostname": "gal-c2",
+      "ip": "gal-c2",
+      "device_type": "HPC_CPU",
+      "fwd_port": 5551,
+      "bwd_port": 5561
+    },
+    {
+      "stage_id": 2,
+      "hostname": "gal-c3",
+      "ip": "gal-c3",
+      "device_type": "HPC_CPU",
+      "fwd_port": 5552,
+      "bwd_port": 5562
+    }
+  ]
+}

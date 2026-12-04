@@ -1,0 +1,10 @@
+[2026-12-03 21:48:04,842] [INFO] Initializing Stage 2 on gal-c3 (gal-c3) - Device: HPC_CPU - Model: scienceqa_smolvlm
+[2026-12-03 21:48:04,967] [INFO] Stage 2: Bound Forward PULL socket on port 5552
+[2026-12-03 21:48:04,967] [INFO] Stage 2: Bound Backward PULL socket on port 5562
+[2026-12-03 21:48:04,967] [INFO] Stage 2: Connected Forward PUSH socket to gal-c4:5553
+[2026-12-03 21:48:04,967] [INFO] Stage 2: Connected Backward PUSH socket to gal-c2:5561
+[2026-12-03 21:48:04,967] [INFO] Running local node FLOPS benchmark...
+[2026-12-03 21:48:05,123] [INFO] Local Node Performance: 1009.65 GFLOPS
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-03 21:48:08,823] [INFO] Stage 2 initialized successfully! Ready for 1F1B execution.
+[2026-12-03 21:48:21,650] [INFO] Stage 2 epoch 1/1: train_s=11.8 (16.3 img/s) recv_wait=6.6s

@@ -1,0 +1,628 @@
+{
+  "runs": [
+    {
+      "job_id": "26684",
+      "model": "malaria_mobilenet",
+      "nodes": 3,
+      "repeat": 1,
+      "seed": 0,
+      "cores_per_stage": 8,
+      "nonexclusive": true,
+      "run_id": "full-cpu8-20261203-malaria_mobilenet-3node-r1-seed0",
+      "results": "/users/psadhu2/Beowulf-Cluster/results/full-cpu8-20261203-malaria_mobilenet-3node-r1-seed0",
+      "command": "sbatch --parsable --partition=Centaurus --nodes=3 --ntasks-per-node=1 --cpus-per-task=8 --mem=32G --time=06:00:00 hpc/pipeline_cpu.slurm",
+      "environment": {
+        "PYTHONPATH": "/users/psadhu2/Beowulf-Cluster/.benchmark_deps",
+        "MODEL": "malaria_mobilenet",
+        "MODE": "train",
+        "EPOCHS": "10",
+        "SEED": "0",
+        "RUN_ID": "full-cpu8-20261203-malaria_mobilenet-3node-r1-seed0",
+        "RESULTS_DIR": "/users/psadhu2/Beowulf-Cluster/results",
+        "DATA_DIR": "/users/psadhu2/Beowulf-Cluster/data",
+        "TORCH_HOME": "/users/psadhu2/Beowulf-Cluster/.torch_cache",
+        "HF_HOME": "/users/psadhu2/Beowulf-Cluster/.hf_cache",
+        "CONDA_ENV": "beowulf",
+        "CONDA_MODULE": "anaconda3",
+        "SKIP_ENV_SETUP": "0"
+      },
+      "hosts": [
+        "gal-c1.charlotte.edu",
+        "gal-c2.charlotte.edu",
+        "gal-c3.charlotte.edu"
+      ],
+      "partition": {
+        "partition": "auto",
+        "layer_counts": [
+          6,
+          6,
+          7
+        ],
+        "node_gflops": {
+          "0": 1038.66,
+          "1": 1007.01,
+          "2": 1044.08
+        }
+      },
+      "median_images_per_s": 207.4754693239553
+    },
+    {
+      "job_id": "26685",
+      "model": "malaria_mobilenet",
+      "nodes": 3,
+      "repeat": 2,
+      "seed": 0,
+      "cores_per_stage": 8,
+      "nonexclusive": true,
+      "run_id": "full-cpu8-20261203-malaria_mobilenet-3node-r2-seed0",
+      "results": "/users/psadhu2/Beowulf-Cluster/results/full-cpu8-20261203-malaria_mobilenet-3node-r2-seed0",
+      "command": "sbatch --parsable --partition=Centaurus --nodes=3 --ntasks-per-node=1 --cpus-per-task=8 --mem=32G --time=06:00:00 --dependency=afterok:26684 --kill-on-invalid-dep=yes hpc/pipeline_cpu.slurm",
+      "environment": {
+        "PYTHONPATH": "/users/psadhu2/Beowulf-Cluster/.benchmark_deps",
+        "MODEL": "malaria_mobilenet",
+        "MODE": "train",
+        "EPOCHS": "10",
+        "SEED": "0",
+        "RUN_ID": "full-cpu8-20261203-malaria_mobilenet-3node-r2-seed0",
+        "RESULTS_DIR": "/users/psadhu2/Beowulf-Cluster/results",
+        "DATA_DIR": "/users/psadhu2/Beowulf-Cluster/data",
+        "TORCH_HOME": "/users/psadhu2/Beowulf-Cluster/.torch_cache",
+        "HF_HOME": "/users/psadhu2/Beowulf-Cluster/.hf_cache",
+        "CONDA_ENV": "beowulf",
+        "CONDA_MODULE": "anaconda3",
+        "SKIP_ENV_SETUP": "0"
+      },
+      "hosts": [
+        "gal-c1.charlotte.edu",
+        "gal-c2.charlotte.edu",
+        "gal-c3.charlotte.edu"
+      ],
+      "partition": {
+        "partition": "auto",
+        "layer_counts": [
+          6,
+          6,
+          7
+        ],
+        "node_gflops": {
+          "0": 992.51,
+          "1": 995.77,
+          "2": 1042.35
+        }
+      },
+      "median_images_per_s": 207.3846140145057
+    },
+    {
+      "job_id": "26686",
+      "model": "malaria_mobilenet",
+      "nodes": 3,
+      "repeat": 3,
+      "seed": 0,
+      "cores_per_stage": 8,
+      "nonexclusive": true,
+      "run_id": "full-cpu8-20261203-malaria_mobilenet-3node-r3-seed0",
+      "results": "/users/psadhu2/Beowulf-Cluster/results/full-cpu8-20261203-malaria_mobilenet-3node-r3-seed0",
+      "command": "sbatch --parsable --partition=Centaurus --nodes=3 --ntasks-per-node=1 --cpus-per-task=8 --mem=32G --time=06:00:00 --dependency=afterok:26685 --kill-on-invalid-dep=yes hpc/pipeline_cpu.slurm",
+      "environment": {
+        "PYTHONPATH": "/users/psadhu2/Beowulf-Cluster/.benchmark_deps",
+        "MODEL": "malaria_mobilenet",
+        "MODE": "train",
+        "EPOCHS": "10",
+        "SEED": "0",
+        "RUN_ID": "full-cpu8-20261203-malaria_mobilenet-3node-r3-seed0",
+        "RESULTS_DIR": "/users/psadhu2/Beowulf-Cluster/results",
+        "DATA_DIR": "/users/psadhu2/Beowulf-Cluster/data",
+        "TORCH_HOME": "/users/psadhu2/Beowulf-Cluster/.torch_cache",
+        "HF_HOME": "/users/psadhu2/Beowulf-Cluster/.hf_cache",
+        "CONDA_ENV": "beowulf",
+        "CONDA_MODULE": "anaconda3",
+        "SKIP_ENV_SETUP": "0"
+      },
+      "hosts": [
+        "gal-c1.charlotte.edu",
+        "gal-c2.charlotte.edu",
+        "gal-c3.charlotte.edu"
+      ],
+      "partition": {
+        "partition": "auto",
+        "layer_counts": [
+          7,
+          6,
+          6
+        ],
+        "node_gflops": {
+          "0": 1038.67,
+          "1": 1001.33,
+          "2": 1003.57
+        }
+      },
+      "median_images_per_s": 201.29256570625336
+    },
+    {
+      "job_id": "26687",
+      "model": "malaria_mobilenet",
+      "nodes": 4,
+      "repeat": 1,
+      "seed": 0,
+      "cores_per_stage": 8,
+      "nonexclusive": true,
+      "run_id": "full-cpu8-20261203-malaria_mobilenet-4node-r1-seed0",
+      "results": "/users/psadhu2/Beowulf-Cluster/results/full-cpu8-20261203-malaria_mobilenet-4node-r1-seed0",
+      "command": "sbatch --parsable --partition=Centaurus --nodes=4 --ntasks-per-node=1 --cpus-per-task=8 --mem=32G --time=06:00:00 --dependency=afterok:26686 --kill-on-invalid-dep=yes hpc/pipeline_cpu.slurm",
+      "environment": {
+        "PYTHONPATH": "/users/psadhu2/Beowulf-Cluster/.benchmark_deps",
+        "MODEL": "malaria_mobilenet",
+        "MODE": "train",
+        "EPOCHS": "10",
+        "SEED": "0",
+        "RUN_ID": "full-cpu8-20261203-malaria_mobilenet-4node-r1-seed0",
+        "RESULTS_DIR": "/users/psadhu2/Beowulf-Cluster/results",
+        "DATA_DIR": "/users/psadhu2/Beowulf-Cluster/data",
+        "TORCH_HOME": "/users/psadhu2/Beowulf-Cluster/.torch_cache",
+        "HF_HOME": "/users/psadhu2/Beowulf-Cluster/.hf_cache",
+        "CONDA_ENV": "beowulf",
+        "CONDA_MODULE": "anaconda3",
+        "SKIP_ENV_SETUP": "0"
+      },
+      "hosts": [
+        "gal-c1.charlotte.edu",
+        "gal-c2.charlotte.edu",
+        "gal-c3.charlotte.edu",
+        "gal-c4.charlotte.edu"
+      ],
+      "partition": {
+        "partition": "auto",
+        "layer_counts": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "node_gflops": {
+          "0": 999.11,
+          "1": 1019.22,
+          "2": 1014.65,
+          "3": 992.0
+        }
+      },
+      "median_images_per_s": 242.50235577063182
+    },
+    {
+      "job_id": "26688",
+      "model": "malaria_mobilenet",
+      "nodes": 4,
+      "repeat": 2,
+      "seed": 0,
+      "cores_per_stage": 8,
+      "nonexclusive": true,
+      "run_id": "full-cpu8-20261203-malaria_mobilenet-4node-r2-seed0",
+      "results": "/users/psadhu2/Beowulf-Cluster/results/full-cpu8-20261203-malaria_mobilenet-4node-r2-seed0",
+      "command": "sbatch --parsable --partition=Centaurus --nodes=4 --ntasks-per-node=1 --cpus-per-task=8 --mem=32G --time=06:00:00 --dependency=afterok:26687 --kill-on-invalid-dep=yes hpc/pipeline_cpu.slurm",
+      "environment": {
+        "PYTHONPATH": "/users/psadhu2/Beowulf-Cluster/.benchmark_deps",
+        "MODEL": "malaria_mobilenet",
+        "MODE": "train",
+        "EPOCHS": "10",
+        "SEED": "0",
+        "RUN_ID": "full-cpu8-20261203-malaria_mobilenet-4node-r2-seed0",
+        "RESULTS_DIR": "/users/psadhu2/Beowulf-Cluster/results",
+        "DATA_DIR": "/users/psadhu2/Beowulf-Cluster/data",
+        "TORCH_HOME": "/users/psadhu2/Beowulf-Cluster/.torch_cache",
+        "HF_HOME": "/users/psadhu2/Beowulf-Cluster/.hf_cache",
+        "CONDA_ENV": "beowulf",
+        "CONDA_MODULE": "anaconda3",
+        "SKIP_ENV_SETUP": "0"
+      },
+      "hosts": [
+        "gal-c1.charlotte.edu",
+        "gal-c2.charlotte.edu",
+        "gal-c3.charlotte.edu",
+        "gal-c4.charlotte.edu"
+      ],
+      "partition": {
+        "partition": "auto",
+        "layer_counts": [
+          5,
+          4,
+          5,
+          5
+        ],
+        "node_gflops": {
+          "0": 1024.71,
+          "1": 1008.38,
+          "2": 1025.49,
+          "3": 1014.56
+        }
+      },
+      "median_images_per_s": 242.27715430291877
+    },
+    {
+      "job_id": "26689",
+      "model": "malaria_mobilenet",
+      "nodes": 4,
+      "repeat": 3,
+      "seed": 0,
+      "cores_per_stage": 8,
+      "nonexclusive": true,
+      "run_id": "full-cpu8-20261203-malaria_mobilenet-4node-r3-seed0",
+      "results": "/users/psadhu2/Beowulf-Cluster/results/full-cpu8-20261203-malaria_mobilenet-4node-r3-seed0",
+      "command": "sbatch --parsable --partition=Centaurus --nodes=4 --ntasks-per-node=1 --cpus-per-task=8 --mem=32G --time=06:00:00 --dependency=afterok:26688 --kill-on-invalid-dep=yes hpc/pipeline_cpu.slurm",
+      "environment": {
+        "PYTHONPATH": "/users/psadhu2/Beowulf-Cluster/.benchmark_deps",
+        "MODEL": "malaria_mobilenet",
+        "MODE": "train",
+        "EPOCHS": "10",
+        "SEED": "0",
+        "RUN_ID": "full-cpu8-20261203-malaria_mobilenet-4node-r3-seed0",
+        "RESULTS_DIR": "/users/psadhu2/Beowulf-Cluster/results",
+        "DATA_DIR": "/users/psadhu2/Beowulf-Cluster/data",
+        "TORCH_HOME": "/users/psadhu2/Beowulf-Cluster/.torch_cache",
+        "HF_HOME": "/users/psadhu2/Beowulf-Cluster/.hf_cache",
+        "CONDA_ENV": "beowulf",
+        "CONDA_MODULE": "anaconda3",
+        "SKIP_ENV_SETUP": "0"
+      },
+      "hosts": [
+        "gal-c1.charlotte.edu",
+        "gal-c2.charlotte.edu",
+        "gal-c3.charlotte.edu",
+        "gal-c4.charlotte.edu"
+      ],
+      "partition": {
+        "partition": "auto",
+        "layer_counts": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "node_gflops": {
+          "0": 1014.3,
+          "1": 1019.65,
+          "2": 1012.16,
+          "3": 1002.54
+        }
+      },
+      "median_images_per_s": 250.18617744081217
+    },
+    {
+      "job_id": "26690",
+      "model": "scienceqa_smolvlm",
+      "nodes": 3,
+      "repeat": 1,
+      "seed": 0,
+      "cores_per_stage": 8,
+      "nonexclusive": true,
+      "run_id": "full-cpu8-20261203-scienceqa_smolvlm-3node-r1-seed0",
+      "results": "/users/psadhu2/Beowulf-Cluster/results/full-cpu8-20261203-scienceqa_smolvlm-3node-r1-seed0",
+      "command": "sbatch --parsable --partition=Centaurus --nodes=3 --ntasks-per-node=1 --cpus-per-task=8 --mem=32G --time=06:00:00 --dependency=afterok:26689 --kill-on-invalid-dep=yes hpc/pipeline_cpu.slurm",
+      "environment": {
+        "PYTHONPATH": "/users/psadhu2/Beowulf-Cluster/.benchmark_deps",
+        "MODEL": "scienceqa_smolvlm",
+        "MODE": "train",
+        "EPOCHS": "10",
+        "SEED": "0",
+        "RUN_ID": "full-cpu8-20261203-scienceqa_smolvlm-3node-r1-seed0",
+        "RESULTS_DIR": "/users/psadhu2/Beowulf-Cluster/results",
+        "DATA_DIR": "/users/psadhu2/Beowulf-Cluster/data",
+        "TORCH_HOME": "/users/psadhu2/Beowulf-Cluster/.torch_cache",
+        "HF_HOME": "/users/psadhu2/Beowulf-Cluster/.hf_cache",
+        "CONDA_ENV": "beowulf",
+        "CONDA_MODULE": "anaconda3",
+        "SKIP_ENV_SETUP": "0"
+      },
+      "hosts": [
+        "gal-c1.charlotte.edu",
+        "gal-c2.charlotte.edu",
+        "gal-c3.charlotte.edu"
+      ],
+      "partition": {
+        "partition": "auto",
+        "layer_counts": [
+          10,
+          10,
+          10
+        ],
+        "node_gflops": {
+          "0": 1012.24,
+          "1": 1003.3,
+          "2": 997.56
+        }
+      },
+      "median_images_per_s": 17.341017776812784
+    },
+    {
+      "job_id": "26691",
+      "model": "scienceqa_smolvlm",
+      "nodes": 3,
+      "repeat": 2,
+      "seed": 0,
+      "cores_per_stage": 8,
+      "nonexclusive": true,
+      "run_id": "full-cpu8-20261203-scienceqa_smolvlm-3node-r2-seed0",
+      "results": "/users/psadhu2/Beowulf-Cluster/results/full-cpu8-20261203-scienceqa_smolvlm-3node-r2-seed0",
+      "command": "sbatch --parsable --partition=Centaurus --nodes=3 --ntasks-per-node=1 --cpus-per-task=8 --mem=32G --time=06:00:00 --dependency=afterok:26690 --kill-on-invalid-dep=yes hpc/pipeline_cpu.slurm",
+      "environment": {
+        "PYTHONPATH": "/users/psadhu2/Beowulf-Cluster/.benchmark_deps",
+        "MODEL": "scienceqa_smolvlm",
+        "MODE": "train",
+        "EPOCHS": "10",
+        "SEED": "0",
+        "RUN_ID": "full-cpu8-20261203-scienceqa_smolvlm-3node-r2-seed0",
+        "RESULTS_DIR": "/users/psadhu2/Beowulf-Cluster/results",
+        "DATA_DIR": "/users/psadhu2/Beowulf-Cluster/data",
+        "TORCH_HOME": "/users/psadhu2/Beowulf-Cluster/.torch_cache",
+        "HF_HOME": "/users/psadhu2/Beowulf-Cluster/.hf_cache",
+        "CONDA_ENV": "beowulf",
+        "CONDA_MODULE": "anaconda3",
+        "SKIP_ENV_SETUP": "0"
+      },
+      "hosts": [
+        "gal-c1.charlotte.edu",
+        "gal-c2.charlotte.edu",
+        "gal-c3.charlotte.edu"
+      ],
+      "partition": {
+        "partition": "auto",
+        "layer_counts": [
+          10,
+          10,
+          10
+        ],
+        "node_gflops": {
+          "0": 994.25,
+          "1": 1027.08,
+          "2": 987.29
+        }
+      },
+      "median_images_per_s": 17.46292376566783
+    },
+    {
+      "job_id": "26692",
+      "model": "scienceqa_smolvlm",
+      "nodes": 3,
+      "repeat": 3,
+      "seed": 0,
+      "cores_per_stage": 8,
+      "nonexclusive": true,
+      "run_id": "full-cpu8-20261203-scienceqa_smolvlm-3node-r3-seed0",
+      "results": "/users/psadhu2/Beowulf-Cluster/results/full-cpu8-20261203-scienceqa_smolvlm-3node-r3-seed0",
+      "command": "sbatch --parsable --partition=Centaurus --nodes=3 --ntasks-per-node=1 --cpus-per-task=8 --mem=32G --time=06:00:00 --dependency=afterok:26691 --kill-on-invalid-dep=yes hpc/pipeline_cpu.slurm",
+      "environment": {
+        "PYTHONPATH": "/users/psadhu2/Beowulf-Cluster/.benchmark_deps",
+        "MODEL": "scienceqa_smolvlm",
+        "MODE": "train",
+        "EPOCHS": "10",
+        "SEED": "0",
+        "RUN_ID": "full-cpu8-20261203-scienceqa_smolvlm-3node-r3-seed0",
+        "RESULTS_DIR": "/users/psadhu2/Beowulf-Cluster/results",
+        "DATA_DIR": "/users/psadhu2/Beowulf-Cluster/data",
+        "TORCH_HOME": "/users/psadhu2/Beowulf-Cluster/.torch_cache",
+        "HF_HOME": "/users/psadhu2/Beowulf-Cluster/.hf_cache",
+        "CONDA_ENV": "beowulf",
+        "CONDA_MODULE": "anaconda3",
+        "SKIP_ENV_SETUP": "0"
+      },
+      "hosts": [
+        "gal-c1.charlotte.edu",
+        "gal-c2.charlotte.edu",
+        "gal-c3.charlotte.edu"
+      ],
+      "partition": {
+        "partition": "auto",
+        "layer_counts": [
+          10,
+          10,
+          10
+        ],
+        "node_gflops": {
+          "0": 991.54,
+          "1": 998.45,
+          "2": 1045.93
+        }
+      },
+      "median_images_per_s": 17.421433850616104
+    },
+    {
+      "job_id": "26693",
+      "model": "scienceqa_smolvlm",
+      "nodes": 4,
+      "repeat": 1,
+      "seed": 0,
+      "cores_per_stage": 8,
+      "nonexclusive": true,
+      "run_id": "full-cpu8-20261203-scienceqa_smolvlm-4node-r1-seed0",
+      "results": "/users/psadhu2/Beowulf-Cluster/results/full-cpu8-20261203-scienceqa_smolvlm-4node-r1-seed0",
+      "command": "sbatch --parsable --partition=Centaurus --nodes=4 --ntasks-per-node=1 --cpus-per-task=8 --mem=32G --time=06:00:00 --dependency=afterok:26692 --kill-on-invalid-dep=yes hpc/pipeline_cpu.slurm",
+      "environment": {
+        "PYTHONPATH": "/users/psadhu2/Beowulf-Cluster/.benchmark_deps",
+        "MODEL": "scienceqa_smolvlm",
+        "MODE": "train",
+        "EPOCHS": "10",
+        "SEED": "0",
+        "RUN_ID": "full-cpu8-20261203-scienceqa_smolvlm-4node-r1-seed0",
+        "RESULTS_DIR": "/users/psadhu2/Beowulf-Cluster/results",
+        "DATA_DIR": "/users/psadhu2/Beowulf-Cluster/data",
+        "TORCH_HOME": "/users/psadhu2/Beowulf-Cluster/.torch_cache",
+        "HF_HOME": "/users/psadhu2/Beowulf-Cluster/.hf_cache",
+        "CONDA_ENV": "beowulf",
+        "CONDA_MODULE": "anaconda3",
+        "SKIP_ENV_SETUP": "0"
+      },
+      "hosts": [
+        "gal-c1.charlotte.edu",
+        "gal-c2.charlotte.edu",
+        "gal-c3.charlotte.edu",
+        "gal-c4.charlotte.edu"
+      ],
+      "partition": {
+        "partition": "auto",
+        "layer_counts": [
+          7,
+          8,
+          8,
+          7
+        ],
+        "node_gflops": {
+          "0": 994.75,
+          "1": 1030.63,
+          "2": 1027.13,
+          "3": 1001.72
+        }
+      },
+      "median_images_per_s": 20.452245342198026
+    },
+    {
+      "job_id": "26694",
+      "model": "scienceqa_smolvlm",
+      "nodes": 4,
+      "repeat": 2,
+      "seed": 0,
+      "cores_per_stage": 8,
+      "nonexclusive": true,
+      "run_id": "full-cpu8-20261203-scienceqa_smolvlm-4node-r2-seed0",
+      "results": "/users/psadhu2/Beowulf-Cluster/results/full-cpu8-20261203-scienceqa_smolvlm-4node-r2-seed0",
+      "command": "sbatch --parsable --partition=Centaurus --nodes=4 --ntasks-per-node=1 --cpus-per-task=8 --mem=32G --time=06:00:00 --dependency=afterok:26693 --kill-on-invalid-dep=yes hpc/pipeline_cpu.slurm",
+      "environment": {
+        "PYTHONPATH": "/users/psadhu2/Beowulf-Cluster/.benchmark_deps",
+        "MODEL": "scienceqa_smolvlm",
+        "MODE": "train",
+        "EPOCHS": "10",
+        "SEED": "0",
+        "RUN_ID": "full-cpu8-20261203-scienceqa_smolvlm-4node-r2-seed0",
+        "RESULTS_DIR": "/users/psadhu2/Beowulf-Cluster/results",
+        "DATA_DIR": "/users/psadhu2/Beowulf-Cluster/data",
+        "TORCH_HOME": "/users/psadhu2/Beowulf-Cluster/.torch_cache",
+        "HF_HOME": "/users/psadhu2/Beowulf-Cluster/.hf_cache",
+        "CONDA_ENV": "beowulf",
+        "CONDA_MODULE": "anaconda3",
+        "SKIP_ENV_SETUP": "0"
+      },
+      "hosts": [
+        "gal-c1.charlotte.edu",
+        "gal-c2.charlotte.edu",
+        "gal-c3.charlotte.edu",
+        "gal-c4.charlotte.edu"
+      ],
+      "partition": {
+        "partition": "auto",
+        "layer_counts": [
+          7,
+          8,
+          7,
+          8
+        ],
+        "node_gflops": {
+          "0": 998.53,
+          "1": 1027.27,
+          "2": 1001.79,
+          "3": 1038.71
+        }
+      },
+      "median_images_per_s": 20.422805305598796
+    },
+    {
+      "job_id": "26695",
+      "model": "scienceqa_smolvlm",
+      "nodes": 4,
+      "repeat": 3,
+      "seed": 0,
+      "cores_per_stage": 8,
+      "nonexclusive": true,
+      "run_id": "full-cpu8-20261203-scienceqa_smolvlm-4node-r3-seed0",
+      "results": "/users/psadhu2/Beowulf-Cluster/results/full-cpu8-20261203-scienceqa_smolvlm-4node-r3-seed0",
+      "command": "sbatch --parsable --partition=Centaurus --nodes=4 --ntasks-per-node=1 --cpus-per-task=8 --mem=32G --time=06:00:00 --dependency=afterok:26694 --kill-on-invalid-dep=yes hpc/pipeline_cpu.slurm",
+      "environment": {
+        "PYTHONPATH": "/users/psadhu2/Beowulf-Cluster/.benchmark_deps",
+        "MODEL": "scienceqa_smolvlm",
+        "MODE": "train",
+        "EPOCHS": "10",
+        "SEED": "0",
+        "RUN_ID": "full-cpu8-20261203-scienceqa_smolvlm-4node-r3-seed0",
+        "RESULTS_DIR": "/users/psadhu2/Beowulf-Cluster/results",
+        "DATA_DIR": "/users/psadhu2/Beowulf-Cluster/data",
+        "TORCH_HOME": "/users/psadhu2/Beowulf-Cluster/.torch_cache",
+        "HF_HOME": "/users/psadhu2/Beowulf-Cluster/.hf_cache",
+        "CONDA_ENV": "beowulf",
+        "CONDA_MODULE": "anaconda3",
+        "SKIP_ENV_SETUP": "0"
+      },
+      "hosts": [
+        "gal-c1.charlotte.edu",
+        "gal-c2.charlotte.edu",
+        "gal-c3.charlotte.edu",
+        "gal-c4.charlotte.edu"
+      ],
+      "partition": {
+        "partition": "auto",
+        "layer_counts": [
+          8,
+          7,
+          7,
+          8
+        ],
+        "node_gflops": {
+          "0": 1029.77,
+          "1": 1009.87,
+          "2": 1004.92,
+          "3": 1011.73
+        }
+      },
+      "median_images_per_s": 19.652484211199088
+    }
+  ],
+  "summary": [
+    {
+      "model": "malaria_mobilenet",
+      "nodes": 3,
+      "run_medians": [
+        207.4754693239553,
+        207.3846140145057,
+        201.29256570625336
+      ],
+      "median": 207.3846140145057,
+      "minimum": 201.29256570625336,
+      "maximum": 207.4754693239553,
+      "sample_stddev": 3.54376458076077
+    },
+    {
+      "model": "malaria_mobilenet",
+      "nodes": 4,
+      "run_medians": [
+        242.50235577063182,
+        242.27715430291877,
+        250.18617744081217
+      ],
+      "median": 242.50235577063182,
+      "minimum": 242.27715430291877,
+      "maximum": 250.18617744081217,
+      "sample_stddev": 4.5026747264991736
+    },
+    {
+      "model": "scienceqa_smolvlm",
+      "nodes": 3,
+      "run_medians": [
+        17.341017776812784,
+        17.46292376566783,
+        17.421433850616104
+      ],
+      "median": 17.421433850616104,
+      "minimum": 17.341017776812784,
+      "maximum": 17.46292376566783,
+      "sample_stddev": 0.06198014210974833
+    },
+    {
+      "model": "scienceqa_smolvlm",
+      "nodes": 4,
+      "run_medians": [
+        20.452245342198026,
+        20.422805305598796,
+        19.652484211199088
+      ],
+      "median": 20.422805305598796,
+      "minimum": 19.652484211199088,
+      "maximum": 20.452245342198026,
+      "sample_stddev": 0.45348266613121113
+    }
+  ]
+}

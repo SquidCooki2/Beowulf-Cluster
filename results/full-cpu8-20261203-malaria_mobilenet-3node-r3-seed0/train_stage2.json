@@ -1,0 +1,204 @@
+{
+  "kind": "train",
+  "platform": "hpc-cpu-pipeline-3node",
+  "run_id": "full-cpu8-20261203-malaria_mobilenet-3node-r3-seed0",
+  "stage": 2,
+  "num_stages": 3,
+  "model": "malaria_mobilenet",
+  "system": {
+    "hostname": "gal-c3.charlotte.edu",
+    "os": "Linux-5.14.0-570.49.1.el9_6.x86_64-x86_64-with-glibc2.34",
+    "cpu": "Intel(R) Xeon(R) Gold 6154 CPU @ 3.00GHz",
+    "cpu_count": 36,
+    "torch": "2.5.1+cu121",
+    "torch_threads": 8,
+    "device": "cpu",
+    "commit": "5fb16aa",
+    "slurm_job_id": "26686"
+  },
+  "config": {
+    "parallelism": "pipeline",
+    "micro_batch_size": 4,
+    "num_microbatches": 8,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "limit": null,
+    "seed": 0,
+    "pretrained": true,
+    "epochs": 10,
+    "partition": "auto",
+    "layer_counts": [
+      7,
+      6,
+      6
+    ],
+    "node_gflops": {
+      "0": 1038.67,
+      "1": 1001.33,
+      "2": 1003.57
+    },
+    "devices": [
+      "HPC_CPU",
+      "HPC_CPU",
+      "HPC_CPU"
+    ]
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_s": 110.69072418659925,
+      "val_s": 4.054630897939205,
+      "images_per_s": 198.89652147262183,
+      "comm": {
+        "recv_wait_s": 38.10346209257841,
+        "send_s": 1.0493585839867592,
+        "bytes_sent": 541307392,
+        "bytes_recv": 541065216
+      },
+      "train_loss": 0.1357952248507487,
+      "val_acc": 0.9644412191582002,
+      "val_loss": 0.10465953256853779
+    },
+    {
+      "epoch": 2,
+      "train_s": 109.18482636287808,
+      "val_s": 4.028629440814257,
+      "images_per_s": 201.6397400022358,
+      "comm": {
+        "recv_wait_s": 37.00579245388508,
+        "send_s": 1.0222980044782162,
+        "bytes_sent": 541307392,
+        "bytes_recv": 541065216
+      },
+      "train_loss": 0.10469719523407026,
+      "val_acc": 0.964078374455733,
+      "val_loss": 0.09916154300105989
+    },
+    {
+      "epoch": 3,
+      "train_s": 109.21657034382224,
+      "val_s": 3.989811010658741,
+      "images_per_s": 201.58113307066796,
+      "comm": {
+        "recv_wait_s": 37.22880084440112,
+        "send_s": 1.0211196206510067,
+        "bytes_sent": 541307392,
+        "bytes_recv": 541065216
+      },
+      "train_loss": 0.09047652741683909,
+      "val_acc": 0.9648040638606676,
+      "val_loss": 0.09416230077380841
+    },
+    {
+      "epoch": 4,
+      "train_s": 109.1022988371551,
+      "val_s": 4.0853834599256516,
+      "images_per_s": 201.79226500864883,
+      "comm": {
+        "recv_wait_s": 37.16112192347646,
+        "send_s": 1.0200179889798164,
+        "bytes_sent": 541307392,
+        "bytes_recv": 541065216
+      },
+      "train_loss": 0.08753478812117806,
+      "val_acc": 0.9648040638606676,
+      "val_loss": 0.08963406841839693
+    },
+    {
+      "epoch": 5,
+      "train_s": 109.51191075518727,
+      "val_s": 3.033641964197159,
+      "images_per_s": 201.0374930743062,
+      "comm": {
+        "recv_wait_s": 37.58360084891319,
+        "send_s": 1.0183116011321545,
+        "bytes_sent": 541307392,
+        "bytes_recv": 541065216
+      },
+      "train_loss": 0.07895201008740414,
+      "val_acc": 0.9648040638606676,
+      "val_loss": 0.10137136335415747
+    },
+    {
+      "epoch": 6,
+      "train_s": 109.408497415483,
+      "val_s": 4.463373649865389,
+      "images_per_s": 201.22751449911053,
+      "comm": {
+        "recv_wait_s": 37.383440647274256,
+        "send_s": 1.0244585759937763,
+        "bytes_sent": 541307392,
+        "bytes_recv": 541065216
+      },
+      "train_loss": 0.07611964342888018,
+      "val_acc": 0.9724238026124818,
+      "val_loss": 0.07871690536923544
+    },
+    {
+      "epoch": 7,
+      "train_s": 109.57799362391233,
+      "val_s": 4.0545867793262005,
+      "images_per_s": 200.91625400226002,
+      "comm": {
+        "recv_wait_s": 37.679910346865654,
+        "send_s": 1.0208572186529636,
+        "bytes_sent": 541307392,
+        "bytes_recv": 541065216
+      },
+      "train_loss": 0.07292920016616758,
+      "val_acc": 0.9644412191582002,
+      "val_loss": 0.1082083810633116
+    },
+    {
+      "epoch": 8,
+      "train_s": 109.41100610047579,
+      "val_s": 3.281117983162403,
+      "images_per_s": 201.2229005533682,
+      "comm": {
+        "recv_wait_s": 37.41568794846535,
+        "send_s": 1.0203682780265808,
+        "bytes_sent": 541307392,
+        "bytes_recv": 541065216
+      },
+      "train_loss": 0.0710062552783751,
+      "val_acc": 0.9720609579100146,
+      "val_loss": 0.07706011750523126
+    },
+    {
+      "epoch": 9,
+      "train_s": 109.35846243426204,
+      "val_s": 4.018393848091364,
+      "images_per_s": 201.31958249901638,
+      "comm": {
+        "recv_wait_s": 37.39016843214631,
+        "send_s": 1.022365815937519,
+        "bytes_sent": 541307392,
+        "bytes_recv": 541065216
+      },
+      "train_loss": 0.06688992514345439,
+      "val_acc": 0.9706095791001451,
+      "val_loss": 0.08756979622949775
+    },
+    {
+      "epoch": 10,
+      "train_s": 108.93703599274158,
+      "val_s": 3.9488687328994274,
+      "images_per_s": 202.09839380490317,
+      "comm": {
+        "recv_wait_s": 36.97068138420582,
+        "send_s": 1.0200131461024284,
+        "bytes_sent": 541307392,
+        "bytes_recv": 541065216
+      },
+      "train_loss": 0.0643087227360056,
+      "val_acc": 0.9713352685050798,
+      "val_loss": 0.08730875205043136
+    }
+  ],
+  "peak_rss_mb": 598.3359375,
+  "test": {
+    "acc": 0.9669811320754716,
+    "loss": 0.10024354453313507,
+    "n": 2756
+  }
+}

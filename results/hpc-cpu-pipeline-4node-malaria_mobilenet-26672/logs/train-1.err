@@ -1,0 +1,9 @@
+[2026-12-03 21:30:36,641] [INFO] Initializing Stage 1 on gal-c2 (gal-c2) - Device: HPC_CPU - Model: malaria_mobilenet
+[2026-12-03 21:30:36,743] [INFO] Stage 1: Bound Forward PULL socket on port 5551
+[2026-12-03 21:30:36,743] [INFO] Stage 1: Bound Backward PULL socket on port 5561
+[2026-12-03 21:30:36,743] [INFO] Stage 1: Connected Forward PUSH socket to gal-c3:5552
+[2026-12-03 21:30:36,743] [INFO] Stage 1: Connected Backward PUSH socket to gal-c1:5560
+[2026-12-03 21:30:36,743] [INFO] Running local node FLOPS benchmark...
+[2026-12-03 21:30:36,900] [INFO] Local Node Performance: 995.46 GFLOPS
+[2026-12-03 21:30:38,251] [INFO] Stage 1 initialized successfully! Ready for 1F1B execution.
+[2026-12-03 21:30:40,531] [INFO] Stage 1 epoch 1/1: train_s=2.2 (87.1 img/s) recv_wait=1.6s

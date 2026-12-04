@@ -1,0 +1,62 @@
+[
+  {
+    "model": "malaria_mobilenet",
+    "nodes": 3,
+    "beowulf_result": "results/engine-malaria-3node",
+    "run_medians": [
+      207.4754693239553,
+      207.3846140145057,
+      201.29256570625336
+    ],
+    "hpc_median": 207.3846140145057,
+    "hpc_min": 201.29256570625336,
+    "hpc_max": 207.4754693239553,
+    "beowulf_median": 113.16719597850732,
+    "speedup": 1.8325506099302145
+  },
+  {
+    "model": "malaria_mobilenet",
+    "nodes": 4,
+    "beowulf_result": "results/engine-malaria-4node-flops",
+    "run_medians": [
+      242.50235577063182,
+      242.27715430291877,
+      250.18617744081217
+    ],
+    "hpc_median": 242.50235577063182,
+    "hpc_min": 242.27715430291877,
+    "hpc_max": 250.18617744081217,
+    "beowulf_median": 131.7633411064894,
+    "speedup": 1.8404387269949736
+  },
+  {
+    "model": "scienceqa_smolvlm",
+    "nodes": 3,
+    "beowulf_result": "results/engine-smolvlm-3node",
+    "run_medians": [
+      17.341017776812784,
+      17.46292376566783,
+      17.421433850616104
+    ],
+    "hpc_median": 17.421433850616104,
+    "hpc_min": 17.341017776812784,
+    "hpc_max": 17.46292376566783,
+    "beowulf_median": 7.646314370181646,
+    "speedup": 2.278409310314852
+  },
+  {
+    "model": "scienceqa_smolvlm",
+    "nodes": 4,
+    "beowulf_result": "results/engine-smolvlm-4node-flops",
+    "run_medians": [
+      20.452245342198026,
+      20.422805305598796,
+      19.652484211199088
+    ],
+    "hpc_median": 20.422805305598796,
+    "hpc_min": 19.652484211199088,
+    "hpc_max": 20.452245342198026,
+    "beowulf_median": 9.413829379664424,
+    "speedup": 2.1694471486508724
+  }
+]

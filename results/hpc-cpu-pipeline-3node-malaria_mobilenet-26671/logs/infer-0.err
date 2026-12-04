@@ -1,0 +1,11 @@
+[2026-12-03 21:30:10,103] [INFO] Initializing Stage 0 on gal-c1 (gal-c1) - Device: HPC_CPU - Model: malaria_mobilenet
+[2026-12-03 21:30:10,229] [INFO] Stage 0: Bound Backward PULL socket on port 5560
+[2026-12-03 21:30:10,229] [INFO] Stage 0: Connected Forward PUSH socket to gal-c2:5551
+[2026-12-03 21:30:10,230] [INFO] Loaded saved partition from /users/psadhu2/Beowulf-Cluster/results/hpc-cpu-pipeline-3node-malaria_mobilenet-26671/weights/partition.json: layers=[7, 6, 6]
+/users/psadhu2/Beowulf-Cluster/run_stage.py:115: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  local_stage_model.load_state_dict(torch.load(os.path.join(args.weights_dir, f"stage{stage_id}.pt")))
+[2026-12-03 21:30:11,518] [INFO] Loaded weights from /users/psadhu2/Beowulf-Cluster/results/hpc-cpu-pipeline-3node-malaria_mobilenet-26671/weights
+[2026-12-03 21:30:11,519] [INFO] Stage 0 initialized successfully! Ready for 1F1B execution.
+[2026-12-03 21:30:13,443] [INFO] Stage 0: inference batch=1 done
+[2026-12-03 21:30:13,561] [INFO] Stage 0: inference batch=8 done
+[2026-12-03 21:30:13,743] [INFO] Stage 0: inference batch=32 done
