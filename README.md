@@ -14,8 +14,10 @@ A laptop is being added as the fourth node to introduce a different hardware pla
 
 The existing three-node setup uses `config_3node.json` and `launch_cluster_3node.sh`. Configuration and launch instructions for the four-node setup are pending integration of the laptop. The original five-node configuration and launcher remain in the repository for reference.
 
-## Write-ups coming soon!
-We are in the process of development, so full write-ups will come soon!
+## Write-ups & Presentation
+
+- **Paper**: [Democratizing Distributed Deep Learning: Sustainable 1F1B Pipeline Parallelism on Heterogeneous Repurposed Office Hardware](https://drive.google.com/file/d/1k-vYuEeWsha888ASCuEPh4ufcJwwX0dH/view?usp=drive_link)
+- **Final Presentation (Slides)**: [WULF / Beowulf Cluster Presentation](https://docs.google.com/presentation/d/1hbauAh3ewDSYt6LIfo-RFrwfh0HK3-EN/edit?usp=drive_link&ouid=104191778524903375212&rtpof=true&sd=true)
 
 ---
 
