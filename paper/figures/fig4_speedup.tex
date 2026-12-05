@@ -2,18 +2,18 @@
 \begin{tikzpicture}
 \begin{groupplot}[
     group style={
-        group size=2 by 1,
-        horizontal sep=1.2cm,
+        group size=1 by 2,
+        vertical sep=1.95cm,
     },
-    width=0.47\textwidth,
-    height=5.0cm,
-    ybar=0.4pt,
-    bar width=2.2pt,
-    enlarge x limits=0.22,
+    width=0.92\textwidth,
+    height=4.4cm,
+    ybar=1.2pt,
+    bar width=5.0pt,
+    enlarge x limits=0.18,
     symbolic x coords={Train,b1,b8,b32},
     xtick=data,
     xticklabels={Train, Infer $b{=}1$, Infer $b{=}8$, Infer $b{=}32$},
-    x tick label style={font=\scriptsize, rotate=15, anchor=east},
+    x tick label style={font=\scriptsize},
     yticklabel style={font=\scriptsize},
     ylabel={Speedup vs.\ HPC-CPU ($\times$)},
     ylabel style={font=\scriptsize},
@@ -30,16 +30,16 @@
     title={(a) \texttt{malaria\_mobilenet}},
     ymax=6.8,
     legend to name=speeduplegend,
-    legend style={legend columns=3, font=\scriptsize, /tikz/every even column/.append style={column sep=8pt}},
+    legend style={legend columns=6, font=\scriptsize, /tikz/every even column/.append style={column sep=6pt}},
 ]
 \addplot[fill=blue!55!white, draw=blue!75!black] coordinates {(Train,0.68) (b1,2.70) (b8,0.74) (b32,0.40)};
 \addplot[fill=teal!55!white, draw=teal!75!black] coordinates {(Train,0.79) (b1,3.61) (b8,0.83) (b32,0.46)};
 \addplot[fill=orange!55!white, draw=orange!80!black] coordinates {(Train,1.00) (b1,1.00) (b8,1.00) (b32,1.00)};
-\addplot[fill=violet!55!white, draw=violet!75!black] coordinates {(Train,1.25) (b1,2.48) (b8,1.78) (b32,1.34)};
+\addplot[fill=violet!55!white, draw=violet!80!black] coordinates {(Train,1.25) (b1,2.48) (b8,1.78) (b32,1.34)};
 \addplot[fill=brown!55!white, draw=brown!75!black] coordinates {(Train,1.46) (b1,2.98) (b8,1.94) (b32,1.36)};
 \addplot[fill=red!55!white, draw=red!75!black] coordinates {(Train,5.26) (b1,1.16) (b8,2.45) (b32,2.84)};
 \draw[black!70, densely dashed] (axis cs:Train,1.0) -- (axis cs:b32,1.0);
-\legend{3-Node Control, 4-Node FLOPS, HPC-CPU (1.0$\times$), HPC 3N Pipe, HPC 4N Pipe, HPC-GPU}
+\legend{3N Control, 4N FLOPS, HPC-CPU (1.0$\times$), HPC 3N Pipe, HPC 4N Pipe, HPC-GPU}
 
 \nextgroupplot[
     title={(b) \texttt{scienceqa\_smolvlm}},
@@ -48,11 +48,11 @@
 \addplot[fill=blue!55!white, draw=blue!75!black] coordinates {(Train,0.58) (b1,1.30) (b8,0.74) (b32,0.55)};
 \addplot[fill=teal!55!white, draw=teal!75!black] coordinates {(Train,0.72) (b1,1.46) (b8,0.83) (b32,0.62)};
 \addplot[fill=orange!55!white, draw=orange!80!black] coordinates {(Train,1.00) (b1,1.00) (b8,1.00) (b32,1.00)};
-\addplot[fill=violet!55!white, draw=violet!75!black] coordinates {(Train,1.33) (b1,1.70) (b8,1.59) (b32,1.68)};
+\addplot[fill=violet!55!white, draw=violet!80!black] coordinates {(Train,1.33) (b1,1.70) (b8,1.59) (b32,1.68)};
 \addplot[fill=brown!55!white, draw=brown!75!black] coordinates {(Train,1.55) (b1,1.87) (b8,1.74) (b32,1.83)};
 \addplot[fill=red!55!white, draw=red!75!black] coordinates {(Train,6.41) (b1,3.07) (b8,7.10) (b32,6.93)};
 \draw[black!70, densely dashed] (axis cs:Train,1.0) -- (axis cs:b32,1.0);
 
 \end{groupplot}
-\node[anchor=north] at ($(group c1r1.south)!0.5!(group c2r1.south) - (0,1.05cm)$) {\pgfplotslegendfromname{speeduplegend}};
+\node[anchor=north] at ($(group c1r2.south) - (0,0.75cm)$) {\pgfplotslegendfromname{speeduplegend}};
 \end{tikzpicture}
